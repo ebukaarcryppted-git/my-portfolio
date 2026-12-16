@@ -3,37 +3,49 @@
 @tailwind utilities;
 
 :root {
-  --page-bg: #ffffff;
-  --surface-1: #f5f5f7;
-  --surface-2: #ebebf0;
-  --surface-elevated: #ffffff;
-  --text-primary: #1d1d1f;
-  --text-secondary: #6e6e73;
-  --text-tertiary: #86868b;
-  --hairline: rgba(0, 0, 0, 0.08);
-  --hairline-strong: rgba(0, 0, 0, 0.14);
+  --page-bg: #f2f3f5;
+  --surface-1: #ffffff;
+  --surface-2: #e7e9ee;
+  --surface-contrast: #242a34;
+  --surface-contrast-card: #323a47;
+  --surface-contrast-border: #475263;
+  --surface-contrast-depth: #14181f;
+  --text-primary: #14171d;
+  --text-secondary: #535a68;
+  --text-tertiary: #757e8f;
+  --border-solid: #d5d9e2;
+  --border-strong: #b8c0cf;
+  --card-depth: #c3cad8;
   --accent: #0071e3;
-  --accent-hover: #0077ed;
-  --pill-bg: rgba(0, 0, 0, 0.045);
+  --accent-hover: #005ec0;
+  --accent-depth: #004b99;
+  --coral: #e88479;
+  --coral-depth: #b95e54;
+  --pill-bg: #e5e8ef;
   --pill-active-bg: #ffffff;
-  --pill-active-shadow: 0 1px 4px rgba(0, 0, 0, 0.12), 0 0.5px 1px rgba(0, 0, 0, 0.06);
 }
 
 .dark {
-  --page-bg: #000000;
-  --surface-1: #141416;
-  --surface-2: #1c1c1f;
-  --surface-elevated: #1c1c1e;
-  --text-primary: #f5f5f7;
-  --text-secondary: #a1a1a6;
-  --text-tertiary: #6e6e73;
-  --hairline: rgba(255, 255, 255, 0.09);
-  --hairline-strong: rgba(255, 255, 255, 0.16);
+  --page-bg: #0c0e12;
+  --surface-1: #171b22;
+  --surface-2: #222833;
+  --surface-contrast: #1b2029;
+  --surface-contrast-card: #262d39;
+  --surface-contrast-border: #3a4456;
+  --surface-contrast-depth: #080a0d;
+  --text-primary: #f4f6fa;
+  --text-secondary: #a8b1c2;
+  --text-tertiary: #7c8698;
+  --border-solid: #2b3342;
+  --border-strong: #414d63;
+  --card-depth: #05070a;
   --accent: #2997ff;
-  --accent-hover: #47a7ff;
-  --pill-bg: rgba(255, 255, 255, 0.09);
-  --pill-active-bg: #2c2c2e;
-  --pill-active-shadow: 0 1px 4px rgba(0, 0, 0, 0.45), inset 0 0.5px 0 rgba(255, 255, 255, 0.12);
+  --accent-hover: #4ca9ff;
+  --accent-depth: #0d5da8;
+  --coral: #e88479;
+  --coral-depth: #9f4b42;
+  --pill-bg: #202631;
+  --pill-active-bg: #323a49;
 }
 
 html {
@@ -48,24 +60,9 @@ body {
   background-color: var(--page-bg);
   color: var(--text-primary);
   font-family: var(--font-viga), sans-serif;
-  transition: background-color 0.25s cubic-bezier(0.25, 0.1, 0.25, 1),
-    color 0.25s cubic-bezier(0.25, 0.1, 0.25, 1);
+  transition: background-color 0.25s ease, color 0.25s ease;
   overflow-x: hidden;
   padding-bottom: env(safe-area-inset-bottom);
-}
-
-a,
-button {
-  touch-action: manipulation;
-}
-
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
 }
 
 h1 {
@@ -77,68 +74,103 @@ h3 {
   font-family: var(--font-russo-one), sans-serif;
 }
 
-/* Subtle top specular highlight on dark bento cards */
-.bento-card {
+a,
+button {
+  touch-action: manipulation;
+}
+
+/* Solid 3D Floating Bento Slab (Zero Shadow, Zero Transparency, Zero Gradient) */
+.bento-3d-card {
   background-color: var(--surface-1);
-  border: 1px solid var(--hairline);
+  border-style: solid;
+  border-width: 2px 2px 7px 2px;
+  border-color: var(--border-solid);
+  border-bottom-color: var(--card-depth);
   border-radius: 24px;
-  transition: transform 0.3s cubic-bezier(0.25, 0.1, 0.25, 1),
-    border-color 0.25s ease,
-    background-color 0.25s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
-.dark .bento-card {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+.bento-3d-card:hover {
+  border-color: var(--border-strong);
+  border-bottom-color: var(--accent);
 }
 
-.bento-card-interactive:hover {
-  transform: translateY(-2px);
-  border-color: var(--hairline-strong);
-}
-
-/* Authentic Apple-style pill buttons */
-.apple-pill-primary {
+.bento-3d-accent {
   background-color: var(--accent);
   color: #ffffff;
-  border-radius: 9999px;
-  font-weight: 500;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  border-style: solid;
+  border-width: 2px 2px 7px 2px;
+  border-color: var(--accent-hover);
+  border-bottom-color: var(--accent-depth);
+  border-radius: 24px;
 }
 
-.apple-pill-primary:hover {
+.bento-3d-dark {
+  background-color: var(--surface-contrast);
+  color: #ffffff;
+  border-style: solid;
+  border-width: 2px 2px 7px 2px;
+  border-color: var(--surface-contrast-border);
+  border-bottom-color: var(--surface-contrast-depth);
+  border-radius: 24px;
+}
+
+.bento-3d-hero-card {
+  background-color: var(--surface-contrast-card);
+  color: #ffffff;
+  border-style: solid;
+  border-width: 2px 2px 6px 2px;
+  border-color: var(--surface-contrast-border);
+  border-bottom-color: var(--surface-contrast-depth);
+  border-radius: 20px;
+}
+
+/* Solid Flat Opaque Pills (Zero Shadow, Zero Transparency) */
+.solid-pill-primary {
+  background-color: var(--accent);
+  color: #ffffff;
+  border: 2px solid var(--accent);
+  border-bottom-width: 4px;
+  border-bottom-color: var(--accent-depth);
+  border-radius: 9999px;
+  font-weight: 500;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.solid-pill-primary:hover {
   background-color: var(--accent-hover);
 }
 
-.apple-pill-secondary {
-  background-color: var(--pill-bg);
+.solid-pill-secondary {
+  background-color: var(--surface-1);
   color: var(--text-primary);
+  border: 2px solid var(--border-solid);
+  border-bottom-width: 4px;
+  border-bottom-color: var(--card-depth);
   border-radius: 9999px;
   font-weight: 500;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
-.apple-pill-secondary:hover {
+.solid-pill-secondary:hover {
+  border-color: var(--border-strong);
   background-color: var(--surface-2);
 }
 
-/* Pure Apple Liquid Glass / Frosted Glassmorphism Pill */
-.apple-glass-pill {
-  background: rgba(255, 255, 255, 0.68);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 2px 10px rgba(0, 0, 0, 0.04);
+.solid-status-pill {
+  background-color: var(--surface-1);
+  color: var(--text-primary);
+  border: 2px solid var(--border-solid);
   border-radius: 9999px;
 }
 
-.dark .apple-glass-pill {
-  background: rgba(255, 255, 255, 0.075);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    0 2px 12px rgba(0, 0, 0, 0.3);
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 .tabular-nums {

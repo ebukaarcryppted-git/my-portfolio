@@ -5,24 +5,32 @@ import { profileData } from "@/data/portfolio";
 
 interface AvailabilityBadgeProps {
   showLocation?: boolean;
+  onDark?: boolean;
 }
 
 export function AvailabilityBadge({
   showLocation = false,
+  onDark = false,
 }: AvailabilityBadgeProps) {
   return (
-    <div className="apple-glass-pill inline-flex flex-wrap items-center justify-end gap-x-2.5 gap-y-1 max-w-full px-3.5 sm:px-4 py-1.5 text-[11.5px] sm:text-[12px] leading-snug tracking-[0.01em]">
-      <span className="text-[var(--text-primary)]">
-        {profileData.availability}
-      </span>
+    <div
+      className={`inline-flex flex-wrap items-center justify-end gap-x-2.5 gap-y-1 max-w-full px-4 py-1.5 rounded-full border-2 text-[11.5px] sm:text-[12px] leading-snug tracking-[0.01em] ${
+        onDark
+          ? "bg-[#323A47] border-[#475263] text-white"
+          : "bg-[var(--surface-1)] border-[var(--border-solid)] text-[var(--text-primary)]"
+      }`}
+    >
+      <span>{profileData.availability}</span>
 
       {showLocation && (
         <>
           <span
-            className="hidden sm:inline-block h-3 w-[1px] bg-[var(--hairline-strong)]"
+            className={`hidden sm:inline-block h-3 w-[1.5px] ${
+              onDark ? "bg-[#5B677C]" : "bg-[var(--border-strong)]"
+            }`}
             aria-hidden="true"
           />
-          <span className="text-[var(--text-secondary)]">
+          <span className={onDark ? "text-[#B8C2D4]" : "text-[var(--text-secondary)]"}>
             {profileData.location}
           </span>
         </>
