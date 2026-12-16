@@ -214,8 +214,8 @@ export function ContactSection({ mode, title, subtitle }: ContactSectionProps) {
                           onClick={() => setEngagement(option)}
                           className={
                             engagement === option
-                              ? "capsule-pill-active inline-flex items-center justify-center gap-2 py-2 text-[12.5px]"
-                              : "capsule-circle-slot py-2 text-[12.5px] gap-2 border-0 bg-transparent"
+                              ? "capsule-pill-active inline-flex items-center justify-center gap-1.5 px-2 py-2 text-[11.5px] sm:text-[12.5px] whitespace-nowrap"
+                              : "capsule-circle-slot px-2 py-2 text-[11.5px] sm:text-[12.5px] gap-1.5 border-0 bg-transparent whitespace-nowrap"
                           }
                         >
                           {option === "Full-Time Role" ? (

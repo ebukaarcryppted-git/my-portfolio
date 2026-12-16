@@ -51,7 +51,10 @@ export default function RootLayout({
       className={`${bungee.variable} ${russoOne.variable} ${viga.variable}`}
       suppressHydrationWarning
     >
-      <head>
+      <body
+        className="font-sans antialiased selection:bg-[#4A7FA7] selection:text-[#F6FAFD]"
+        suppressHydrationWarning
+      >
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -66,8 +69,6 @@ export default function RootLayout({
             `,
           }}
         />
-      </head>
-      <body className="font-sans antialiased selection:bg-[#4A7FA7] selection:text-[#F6FAFD]">
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>

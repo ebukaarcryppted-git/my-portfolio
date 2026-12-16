@@ -39,30 +39,30 @@ export function Navbar({ activePage }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-50 bg-[var(--page-bg)] border-b border-[var(--border-strong)]">
-      <div className="w-full max-w-[1560px] mx-auto px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-2.5 sm:gap-4">
+      <div className="w-full max-w-[1560px] mx-auto px-3 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-1.5 sm:gap-4">
         {/* Lowercase Wordmark */}
         <Link
           href={activePage === "web2" ? "/" : "/web3"}
-          className="font-heading lowercase text-[18px] sm:text-[20px] tracking-[-0.01em] text-[var(--text-primary)] whitespace-nowrap shrink-0"
+          className="font-heading lowercase text-[16.5px] sm:text-[20px] tracking-[-0.01em] text-[var(--text-primary)] whitespace-nowrap shrink-0"
         >
           {profileData.displayName}
         </Link>
 
-        {/* Image-1 Style Capsule Track Switcher: Active item expands to bright pill with icon+text; inactive sits as circular/compact dark slot */}
+        {/* Image-1 Style Capsule Track Switcher */}
         <nav
           aria-label="Switch portfolio track"
-          className="capsule-track shrink-0"
+          className="capsule-track !p-1 !gap-1 sm:!p-[5px] sm:!gap-1.5 shrink-0"
         >
           <Link
             href="/"
             title="Web2 · Video Portfolio"
             className={
               activePage === "web2"
-                ? "capsule-pill-active inline-flex items-center gap-2 px-4 py-1.5 text-[12.5px] whitespace-nowrap"
-                : "capsule-circle-slot px-3 py-1.5 text-[12px] gap-1.5 whitespace-nowrap"
+                ? "capsule-pill-active inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-1 sm:py-1.5 text-[11.5px] sm:text-[12.5px] whitespace-nowrap"
+                : "capsule-circle-slot px-2.5 sm:px-3 py-1 sm:py-1.5 text-[11.5px] sm:text-[12px] gap-1 sm:gap-1.5 whitespace-nowrap"
             }
           >
-            <Video className="w-3.5 h-3.5 shrink-0" />
+            <Video className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
             <span>Web2</span>
           </Link>
 
@@ -71,11 +71,11 @@ export function Navbar({ activePage }: NavbarProps) {
             title="Web3 · Partnerships Portfolio"
             className={
               activePage === "web3"
-                ? "capsule-pill-active inline-flex items-center gap-2 px-4 py-1.5 text-[12.5px] whitespace-nowrap"
-                : "capsule-circle-slot px-3 py-1.5 text-[12px] gap-1.5 whitespace-nowrap"
+                ? "capsule-pill-active inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-1 sm:py-1.5 text-[11.5px] sm:text-[12.5px] whitespace-nowrap"
+                : "capsule-circle-slot px-2.5 sm:px-3 py-1 sm:py-1.5 text-[11.5px] sm:text-[12px] gap-1 sm:gap-1.5 whitespace-nowrap"
             }
           >
-            <Globe className="w-3.5 h-3.5 shrink-0" />
+            <Globe className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
             <span>Web3</span>
           </Link>
         </nav>
@@ -122,12 +122,12 @@ export function Navbar({ activePage }: NavbarProps) {
         </div>
 
         {/* Mobile Capsule Controls */}
-        <div className="flex md:hidden capsule-track shrink-0">
+        <div className="flex md:hidden capsule-track !p-1 !gap-1 shrink-0">
           <button
             type="button"
             onClick={toggleTheme}
             aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-            className="capsule-circle-slot w-8 h-8"
+            className="capsule-circle-slot w-7 h-7"
           >
             {theme === "dark" ? (
               <Sun className="w-3.5 h-3.5" />
@@ -140,12 +140,12 @@ export function Navbar({ activePage }: NavbarProps) {
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label="Toggle menu"
-            className="capsule-pill-active w-9 h-8 inline-flex items-center justify-center"
+            className="capsule-pill-active w-8 h-7 inline-flex items-center justify-center"
           >
             {mobileOpen ? (
-              <X className="w-4 h-4" />
+              <X className="w-3.5 h-3.5" />
             ) : (
-              <Menu className="w-4 h-4" />
+              <Menu className="w-3.5 h-3.5" />
             )}
           </button>
         </div>
