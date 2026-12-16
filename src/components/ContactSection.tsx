@@ -146,14 +146,14 @@ export function ContactSection({ mode, title, subtitle }: ContactSectionProps) {
                         href={social.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="capsule-track"
+                        className="capsule-track max-w-full"
                       >
-                        <span className="capsule-pill-active inline-flex items-center gap-1.5 px-3.5 py-1.5 text-[12.5px]">
+                        <span className="capsule-pill-active inline-flex items-center gap-1.5 px-3.5 py-1.5 text-[12px] sm:text-[12.5px] shrink-0">
                           <span>{social.label}</span>
                         </span>
-                        <span className="px-2.5 text-[12px] text-[#B3CFE5] inline-flex items-center gap-1">
-                          <span>{social.handle}</span>
-                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        <span className="px-2 sm:px-2.5 text-[11.5px] sm:text-[12px] text-[#B3CFE5] inline-flex items-center gap-1 min-w-0">
+                          <span className="truncate">{social.handle}</span>
+                          <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
                         </span>
                       </a>
                     ) : (
@@ -167,21 +167,21 @@ export function ContactSection({ mode, title, subtitle }: ContactSectionProps) {
                           )
                         }
                         title={`Copy ${social.label} username: ${social.handle}`}
-                        className="capsule-track"
+                        className="capsule-track max-w-full"
                       >
-                        <span className="capsule-pill-active inline-flex items-center gap-1.5 px-3.5 py-1.5 text-[12.5px]">
+                        <span className="capsule-pill-active inline-flex items-center gap-1.5 px-3.5 py-1.5 text-[12px] sm:text-[12.5px] shrink-0">
                           <span>{social.label}</span>
                         </span>
-                        <span className="px-2.5 text-[12px] text-[#B3CFE5] inline-flex items-center gap-1">
-                          <span>
+                        <span className="px-2 sm:px-2.5 text-[11.5px] sm:text-[12px] text-[#B3CFE5] inline-flex items-center gap-1 min-w-0">
+                          <span className="truncate">
                             {copiedKey === social.id
                               ? "Copied"
                               : social.handle}
                           </span>
                           {copiedKey === social.id ? (
-                            <Check className="w-3.5 h-3.5 text-[#F6FAFD]" />
+                            <Check className="w-3.5 h-3.5 text-[#F6FAFD] shrink-0" />
                           ) : (
-                            <Copy className="w-3.5 h-3.5" />
+                            <Copy className="w-3.5 h-3.5 shrink-0" />
                           )}
                         </span>
                       </button>

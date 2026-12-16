@@ -68,81 +68,82 @@ button {
   touch-action: manipulation;
 }
 
-/* Stationary Flat Bento Cards — strictly from the 5-color palette, no 3D bottom ledge */
-.bento-flat-card {
-  background-color: var(--surface-card);
-  border: 1.5px solid var(--border-strong);
-  border-radius: 24px;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
-}
+@layer components {
+  /* Stationary Flat Bento Cards — strictly from the 5-color palette, no 3D bottom ledge */
+  .bento-flat-card {
+    background-color: var(--surface-card);
+    border: 1.5px solid var(--border-strong);
+    border-radius: 24px;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
 
-.bento-flat-ice {
-  background-color: #B3CFE5;
-  color: #0A1931;
-  border: 1.5px solid #4A7FA7;
-  border-radius: 24px;
-}
+  .bento-flat-ice {
+    background-color: #B3CFE5;
+    color: #0A1931;
+    border: 1.5px solid #4A7FA7;
+    border-radius: 24px;
+  }
 
-.bento-flat-steel {
-  background-color: #4A7FA7;
-  color: #F6FAFD;
-  border: 1.5px solid #1A3D63;
-  border-radius: 24px;
-}
+  .bento-flat-steel {
+    background-color: #4A7FA7;
+    color: #F6FAFD;
+    border: 1.5px solid #1A3D63;
+    border-radius: 24px;
+  }
 
-.bento-flat-prussian {
-  background-color: #1A3D63;
-  color: #F6FAFD;
-  border: 1.5px solid #4A7FA7;
-  border-radius: 24px;
-}
+  .bento-flat-prussian {
+    background-color: #1A3D63;
+    color: #F6FAFD;
+    border: 1.5px solid #4A7FA7;
+    border-radius: 24px;
+  }
 
-.bento-flat-navy {
-  background-color: #0A1931;
-  color: #F6FAFD;
-  border: 1.5px solid #1A3D63;
-  border-radius: 24px;
-}
+  .bento-flat-navy {
+    background-color: #0A1931;
+    color: #F6FAFD;
+    border: 1.5px solid #1A3D63;
+    border-radius: 24px;
+  }
 
-/* Image-1 Reference Capsule Button System */
-/* Outer dark #0A1931 stadium track + bright solid #B3CFE5 inner active pill + dark #1A3D63 circle slots */
-.capsule-track {
-  background-color: #0A1931;
-  border: 1.5px solid #4A7FA7;
-  border-radius: 9999px;
-  padding: 5px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
+  /* Image-1 Reference Capsule Button System */
+  .capsule-track {
+    background-color: #0A1931;
+    border: 1.5px solid #4A7FA7;
+    border-radius: 9999px;
+    padding: 5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
 
-.capsule-pill-active {
-  background-color: #B3CFE5;
-  color: #0A1931;
-  border-radius: 9999px;
-  font-weight: 500;
-  transition: background-color 0.18s ease, color 0.18s ease;
-}
+  .capsule-pill-active {
+    background-color: #B3CFE5;
+    color: #0A1931;
+    border-radius: 9999px;
+    font-weight: 500;
+    transition: background-color 0.18s ease, color 0.18s ease;
+  }
 
-.capsule-pill-active:hover {
-  background-color: #F6FAFD;
-  color: #0A1931;
-}
+  .capsule-pill-active:hover {
+    background-color: #F6FAFD;
+    color: #0A1931;
+  }
 
-.capsule-circle-slot {
-  background-color: #1A3D63;
-  color: #B3CFE5;
-  border: 1px solid #4A7FA7;
-  border-radius: 9999px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: background-color 0.18s ease, color 0.18s ease;
-}
+  .capsule-circle-slot {
+    background-color: #1A3D63;
+    color: #B3CFE5;
+    border: 1px solid #4A7FA7;
+    border-radius: 9999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.18s ease, color 0.18s ease;
+  }
 
-.capsule-circle-slot:hover {
-  background-color: #4A7FA7;
-  color: #F6FAFD;
+  .capsule-circle-slot:hover {
+    background-color: #4A7FA7;
+    color: #F6FAFD;
+  }
 }
 
 .no-scrollbar::-webkit-scrollbar {

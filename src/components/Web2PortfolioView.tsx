@@ -42,9 +42,9 @@ const HERO_TOOL_TILES = ["CapCut", "Premiere Pro", "Frame.io", "ElevenLabs"];
 
 export function Web2PortfolioView() {
   const getMetricSpan = (idx: number) => {
-    if (idx === 0) return "col-span-2 lg:col-span-5";
+    if (idx === 0) return "col-span-1 lg:col-span-5";
     if (idx === 1) return "col-span-1 lg:col-span-7";
-    if (idx === 2) return "col-span-1 lg:col-span-7";
+    if (idx === 2) return "col-span-2 lg:col-span-7";
     return "col-span-2 lg:col-span-5";
   };
 
@@ -84,7 +84,7 @@ export function Web2PortfolioView() {
             {/* Outer #F6FAFD Showcase Frame */}
             <div className="rounded-[28px] sm:rounded-[36px] border-2 border-[#4A7FA7] bg-[#F6FAFD] text-[#0A1931] p-3 sm:p-4 lg:p-5">
               {/* Upper Deep Navy (#0A1931) Stage */}
-              <div className="bg-[#0A1931] text-[#F6FAFD] rounded-t-[22px] sm:rounded-t-[26px] rounded-b-[22px] lg:rounded-bl-none lg:rounded-br-[26px] px-5 sm:px-9 lg:px-11 pt-6 sm:pt-8 pb-7 sm:pb-9">
+              <div className="bg-[#0A1931] text-[#F6FAFD] rounded-t-[22px] sm:rounded-t-[26px] rounded-b-none lg:rounded-br-[26px] px-4 sm:px-9 lg:px-11 pt-5 sm:pt-8 pb-6 sm:pb-9">
                 {/* Top-Right Solid Availability Pill */}
                 <div className="flex justify-end mb-6 sm:mb-8">
                   <AvailabilityBadge showLocation onDark />
@@ -159,7 +159,7 @@ export function Web2PortfolioView() {
                   {/* Right 7 Columns: Wire-Arch Tag + 3 Horizontal Cards + Bottom-Right Note */}
                   <div className="lg:col-span-7 space-y-5">
                     {/* Outlined Wire Loop Arch wrapping Solid Tag ("Our Special Service" style) */}
-                    <div className="flex justify-start md:justify-center">
+                    <div className="flex justify-center">
                       <div className="border-2 border-[#F6FAFD] border-b-0 rounded-t-[22px] px-3 pt-3 pb-4 -mb-6">
                         <div className="rounded-[14px] bg-[#4A7FA7] text-[#F6FAFD] px-5 py-2.5 font-heading text-[15px] sm:text-[16px]">
                           Core Specialties
@@ -221,8 +221,8 @@ export function Web2PortfolioView() {
               <div className="grid grid-cols-1 lg:grid-cols-12 items-start">
                 {/* Left 5 Columns: Extended Dark Navy Tab + Bottom-Left Showcase Mini-Card */}
                 <div className="lg:col-span-5">
-                  {/* Extended Dark Navy Lower Tab (Desktop Stepped Cutout) */}
-                  <div className="relative bg-[#0A1931] text-[#F6FAFD] rounded-[18px] lg:rounded-t-none lg:rounded-b-[26px] px-5 sm:px-9 lg:px-11 py-4 mt-3 lg:mt-0">
+                  {/* Extended Dark Navy Lower Tab (Seamless on Mobile, Stepped Cutout on Desktop) */}
+                  <div className="relative bg-[#0A1931] text-[#F6FAFD] rounded-t-none rounded-b-[22px] lg:rounded-b-[26px] px-4 sm:px-9 lg:px-11 pt-1 pb-5 lg:py-4">
                     {/* Smooth S-Curve Fillet Connector on Desktop */}
                     <svg
                       viewBox="0 0 32 32"
@@ -309,13 +309,13 @@ export function Web2PortfolioView() {
                   <div key={metric.label} className={getMetricSpan(idx)}>
                     <BentoCard
                       variant={variant}
-                      className="p-6 sm:p-8 flex flex-col justify-between min-h-[168px] sm:min-h-[196px] h-full"
+                      className="p-4 sm:p-8 flex flex-col justify-between min-h-[144px] sm:min-h-[196px] h-full"
                     >
-                      <div className="font-display text-[2rem] sm:text-[3rem] tracking-[0.01em] leading-none tabular-nums">
+                      <div className="font-display text-[1.65rem] sm:text-[3rem] tracking-[0.01em] leading-none tabular-nums">
                         {metric.value}
                       </div>
-                      <div className="mt-6">
-                        <div className="font-heading text-[15px] sm:text-[18px] tracking-normal">
+                      <div className="mt-4 sm:mt-6">
+                        <div className="font-heading text-[14px] sm:text-[18px] tracking-normal">
                           {metric.label}
                         </div>
                         <p
