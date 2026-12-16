@@ -38,110 +38,115 @@ export function Web3PortfolioView() {
       <Navbar activePage="web3" />
 
       <main>
-        {/* ================= HERO ================= */}
-        <section className="pt-8 sm:pt-24 pb-12 sm:pb-24">
-          <div className="max-w-[1080px] mx-auto px-4 sm:px-8">
-            {/* Redesigned Right-Aligned Availability Indicator */}
-            <HeroItem delay={0} className="flex justify-end mb-6 sm:mb-8">
+        {/* ================= HERO (Wide Split Canvas) ================= */}
+        <section className="pt-8 sm:pt-16 lg:pt-20 pb-12 sm:pb-20">
+          <div className="w-full max-w-[1560px] mx-auto px-4 sm:px-8 lg:px-12">
+            {/* Top-Right Apple Glassmorphism Availability Pill */}
+            <HeroItem delay={0} className="flex justify-end mb-6 sm:mb-10">
               <AvailabilityBadge showLocation />
             </HeroItem>
 
-            {/* Hero Display Headline: Bungee Primary + Russo One Secondary */}
-            <HeroItem delay={0.07}>
-              <h1 className="max-w-[960px]">
-                <span className="block font-display text-[clamp(1.55rem,7.1vw,3.7rem)] tracking-[0.01em] leading-[1.12] text-[var(--text-primary)]">
-                  Business Development,
-                </span>
-                <span className="block font-heading text-[clamp(1.25rem,5.2vw,3rem)] tracking-[-0.01em] leading-[1.18] text-[var(--text-tertiary)] mt-2">
-                  Collaboration &amp; Partnership Manager.
-                </span>
-              </h1>
-            </HeroItem>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-16 items-end">
+              {/* Left 7 Cols: Monumental Headline + CTAs */}
+              <div className="lg:col-span-7">
+                <HeroItem delay={0.07}>
+                  <h1>
+                    <span className="block font-display text-[clamp(1.6rem,5.6vw,4.15rem)] tracking-[0.01em] leading-[1.08] text-[var(--text-primary)]">
+                      Business Development,
+                    </span>
+                    <span className="block font-heading text-[clamp(1.25rem,3.1vw,2.75rem)] tracking-[-0.01em] leading-[1.18] text-[var(--text-tertiary)] mt-2.5 sm:mt-3">
+                      Collaboration &amp; Partnership Manager.
+                    </span>
+                  </h1>
+                </HeroItem>
 
-            {/* Web3 Short Biography */}
-            {web3Data.shortBio.trim().length > 0 && (
-              <HeroItem delay={0.13}>
-                <p className="mt-6 sm:mt-7 text-[15.5px] sm:text-[18.5px] leading-[1.6] text-[var(--text-secondary)] max-w-[690px]">
-                  {web3Data.shortBio}
-                </p>
-              </HeroItem>
-            )}
-
-            {/* Apple Squircle Logo Dock with Spring Lift */}
-            <HeroItem delay={0.19}>
-              <div className="mt-7 sm:mt-9">
-                <p className="text-[12.5px] font-medium text-[var(--text-tertiary)] mb-3">
-                  Organizations &amp; ecosystems
-                </p>
-                <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-                  {web3Data.experience.map((org) => (
+                {/* Clean Apple Pill Actions (Thumb-Friendly Grid on Mobile) */}
+                <HeroItem delay={0.2}>
+                  <div className="mt-7 sm:mt-9 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3.5">
                     <motion.a
-                      key={org.id}
-                      href={`#org-${org.id}`}
-                      whileHover={{ y: -4, scale: 1.06 }}
-                      whileTap={{ scale: 0.96 }}
-                      transition={APPLE_SPRING}
-                      title={`${org.company} — ${org.role}`}
-                      className="group relative w-11 h-11 sm:w-14 sm:h-14 rounded-[14px] sm:rounded-[15px] overflow-hidden border border-[var(--hairline)] bg-black shadow-sm hover:shadow-md"
+                      whileTap={{ scale: 0.97 }}
+                      href="#contact"
+                      className="apple-pill-primary col-span-2 sm:col-span-1 inline-flex items-center justify-center px-6 min-h-[46px] text-[14.5px]"
                     >
-                      <img
-                        src={org.logo}
-                        alt={`${org.company} logo`}
-                        className="w-full h-full object-cover"
-                      />
+                      Get in touch
                     </motion.a>
-                  ))}
 
-                  <a
-                    href="#organizations"
-                    className="inline-flex items-center justify-center h-11 sm:h-14 px-3.5 sm:px-4 rounded-[14px] sm:rounded-[15px] border border-dashed border-[var(--hairline-strong)] bg-[var(--surface-1)] text-[12.5px] sm:text-[13px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--accent)] transition-colors whitespace-nowrap"
-                  >
-                    and More
-                  </a>
-                </div>
+                    <motion.a
+                      whileTap={{ scale: 0.97 }}
+                      href={profileData.resumeUrl}
+                      download="Ebuka-Chinemerem-Resume.pdf"
+                      className="apple-pill-secondary inline-flex items-center justify-center gap-1.5 px-4 sm:px-6 min-h-[46px] text-[13.5px] sm:text-[14.5px] whitespace-nowrap"
+                    >
+                      <ArrowDownToLine className="w-4 h-4 opacity-75 shrink-0" />
+                      <span>Resume</span>
+                    </motion.a>
+
+                    <motion.a
+                      whileTap={{ scale: 0.97 }}
+                      href="https://x.com/ebukaarcryppted"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="apple-pill-secondary inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 min-h-[46px] text-[13.5px] sm:text-[14.5px] whitespace-nowrap"
+                    >
+                      <span className="sm:hidden">X Profile</span>
+                      <span className="hidden sm:inline">@ebukaarcryppted</span>
+                      <ArrowUpRight className="w-4 h-4 opacity-75 shrink-0" />
+                    </motion.a>
+                  </div>
+                </HeroItem>
               </div>
-            </HeroItem>
 
-            {/* Clean Apple Pill Actions (Thumb-Friendly Grid on Mobile) */}
-            <HeroItem delay={0.25}>
-              <div className="mt-8 sm:mt-10 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3.5">
-                <motion.a
-                  whileTap={{ scale: 0.97 }}
-                  href="#contact"
-                  className="apple-pill-primary col-span-2 sm:col-span-1 inline-flex items-center justify-center px-6 min-h-[46px] text-[14.5px]"
-                >
-                  Get in touch
-                </motion.a>
+              {/* Right 5 Cols: Biography + Squircle Logo Dock */}
+              <div className="lg:col-span-5 space-y-6">
+                {web3Data.shortBio.trim().length > 0 && (
+                  <HeroItem delay={0.13}>
+                    <p className="text-[15.5px] sm:text-[17px] leading-[1.65] text-[var(--text-secondary)]">
+                      {web3Data.shortBio}
+                    </p>
+                  </HeroItem>
+                )}
 
-                <motion.a
-                  whileTap={{ scale: 0.97 }}
-                  href={profileData.resumeUrl}
-                  download="Ebuka-Chinemerem-Resume.pdf"
-                  className="apple-pill-secondary inline-flex items-center justify-center gap-1.5 px-4 sm:px-6 min-h-[46px] text-[13.5px] sm:text-[14.5px] whitespace-nowrap"
-                >
-                  <ArrowDownToLine className="w-4 h-4 opacity-75 shrink-0" />
-                  <span>Resume</span>
-                </motion.a>
+                <HeroItem delay={0.19}>
+                  <div>
+                    <p className="text-[12.5px] font-medium text-[var(--text-tertiary)] mb-3">
+                      Organizations &amp; ecosystems
+                    </p>
+                    <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+                      {web3Data.experience.map((org) => (
+                        <motion.a
+                          key={org.id}
+                          href={`#org-${org.id}`}
+                          whileHover={{ y: -4, scale: 1.06 }}
+                          whileTap={{ scale: 0.96 }}
+                          transition={APPLE_SPRING}
+                          title={`${org.company} — ${org.role}`}
+                          className="group relative w-11 h-11 sm:w-12 sm:h-12 rounded-[14px] overflow-hidden border border-[var(--hairline)] bg-black shadow-sm hover:shadow-md"
+                        >
+                          <img
+                            src={org.logo}
+                            alt={`${org.company} logo`}
+                            className="w-full h-full object-cover"
+                          />
+                        </motion.a>
+                      ))}
 
-                <motion.a
-                  whileTap={{ scale: 0.97 }}
-                  href="https://x.com/ebukaarcryppted"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="apple-pill-secondary inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 min-h-[46px] text-[13.5px] sm:text-[14.5px] whitespace-nowrap"
-                >
-                  <span className="sm:hidden">X Profile</span>
-                  <span className="hidden sm:inline">@ebukaarcryppted</span>
-                  <ArrowUpRight className="w-4 h-4 opacity-75 shrink-0" />
-                </motion.a>
+                      <a
+                        href="#organizations"
+                        className="inline-flex items-center justify-center h-11 sm:h-12 px-3.5 rounded-[14px] border border-dashed border-[var(--hairline-strong)] bg-[var(--surface-1)] text-[12.5px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--accent)] transition-colors whitespace-nowrap"
+                      >
+                        and More
+                      </a>
+                    </div>
+                  </div>
+                </HeroItem>
               </div>
-            </HeroItem>
+            </div>
           </div>
         </section>
 
-        {/* ================= TRACK RECORD BENTO (Asymmetric 2-col on Mobile) ================= */}
-        <section className="pb-16 sm:pb-32">
-          <div className="max-w-[1080px] mx-auto px-4 sm:px-8">
+        {/* ================= TRACK RECORD BENTO (Full Wide Canvas) ================= */}
+        <section className="pb-16 sm:pb-24">
+          <div className="w-full max-w-[1560px] mx-auto px-4 sm:px-8 lg:px-12">
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
               {web3Data.stats.map((stat, idx) => (
                 <Reveal
@@ -175,9 +180,9 @@ export function Web3PortfolioView() {
         {/* ================= ORGANIZATIONS & ECOSYSTEMS GRID ================= */}
         <section
           id="organizations"
-          className="py-16 sm:py-28 border-t border-[var(--hairline)] scroll-mt-14"
+          className="py-16 sm:py-24 border-t border-[var(--hairline)] scroll-mt-14"
         >
-          <div className="max-w-[1080px] mx-auto px-4 sm:px-8">
+          <div className="w-full max-w-[1560px] mx-auto px-4 sm:px-8 lg:px-12">
             <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6 mb-9 sm:mb-12">
               <div className="shrink-0">
                 <p className="text-[13px] font-semibold text-[var(--text-tertiary)] mb-2.5">
@@ -305,9 +310,9 @@ export function Web3PortfolioView() {
         {/* ================= CORE FOCUS AREAS ================= */}
         <section
           id="focus"
-          className="py-16 sm:py-28 border-t border-[var(--hairline)] scroll-mt-14"
+          className="py-16 sm:py-24 border-t border-[var(--hairline)] scroll-mt-14"
         >
-          <div className="max-w-[1080px] mx-auto px-4 sm:px-8">
+          <div className="w-full max-w-[1560px] mx-auto px-4 sm:px-8 lg:px-12">
             <Reveal className="max-w-[640px] mb-10 sm:mb-14">
               <p className="text-[13px] font-semibold text-[var(--text-tertiary)] mb-2.5">
                 Core Focus
@@ -357,9 +362,9 @@ export function Web3PortfolioView() {
         {/* ================= EXPERIENCE TIMELINE ================= */}
         <section
           id="experience"
-          className="py-16 sm:py-28 border-t border-[var(--hairline)] scroll-mt-14"
+          className="py-16 sm:py-24 border-t border-[var(--hairline)] scroll-mt-14"
         >
-          <div className="max-w-[1080px] mx-auto px-4 sm:px-8">
+          <div className="w-full max-w-[1560px] mx-auto px-4 sm:px-8 lg:px-12">
             <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 sm:mb-14">
               <div>
                 <p className="text-[13px] font-semibold text-[var(--text-tertiary)] mb-2.5">

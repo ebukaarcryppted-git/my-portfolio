@@ -33,7 +33,7 @@ export function Navbar({ activePage }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-50 backdrop-blur-2xl bg-[var(--page-bg)]/80 border-b border-[var(--hairline)]">
-      <div className="max-w-[1080px] mx-auto px-4 sm:px-8 h-14 flex items-center justify-between gap-2.5 sm:gap-4">
+      <div className="w-full max-w-[1560px] mx-auto px-4 sm:px-8 lg:px-12 h-14 flex items-center justify-between gap-2.5 sm:gap-4">
         {/* Minimal Wordmark in lowercase */}
         <Link
           href={activePage === "web2" ? "/" : "/web3"}

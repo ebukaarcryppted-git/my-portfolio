@@ -69,7 +69,7 @@ export function ContactSection({ mode, title, subtitle }: ContactSectionProps) {
 
   return (
     <section id="contact" className="pt-16 sm:pt-28 pb-12 sm:pb-16 scroll-mt-16">
-      <div className="max-w-[1080px] mx-auto px-4 sm:px-8">
+      <div className="w-full max-w-[1560px] mx-auto px-4 sm:px-8 lg:px-12">
         <Reveal>
           <div className="bento-card rounded-[24px] sm:rounded-[32px] p-5 sm:p-12 lg:p-14">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-start">

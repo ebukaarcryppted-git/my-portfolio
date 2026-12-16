@@ -20,72 +20,76 @@ export function Web2PortfolioView() {
       <Navbar activePage="web2" />
 
       <main>
-        {/* ================= HERO ================= */}
-        <section className="pt-8 sm:pt-24 pb-12 sm:pb-24">
-          <div className="max-w-[1080px] mx-auto px-4 sm:px-8">
-            {/* Redesigned Right-Aligned Availability Indicator */}
-            <HeroItem delay={0} className="flex justify-end mb-6 sm:mb-8">
+        {/* ================= HERO (Wide Split Canvas) ================= */}
+        <section className="pt-8 sm:pt-16 lg:pt-20 pb-12 sm:pb-20">
+          <div className="w-full max-w-[1560px] mx-auto px-4 sm:px-8 lg:px-12">
+            {/* Top-Right Apple Glassmorphism Availability Pill */}
+            <HeroItem delay={0} className="flex justify-end mb-6 sm:mb-10">
               <AvailabilityBadge showLocation />
             </HeroItem>
 
-            {/* Hero Display Headline: Bungee Primary + Russo One Secondary */}
-            <HeroItem delay={0.07}>
-              <h1 className="max-w-[960px]">
-                <span className="block font-display text-[clamp(1.7rem,7.8vw,3.85rem)] tracking-[0.01em] leading-[1.1] text-[var(--text-primary)]">
-                  {web2Data.roleTitle}.
-                </span>
-                <span className="block font-heading text-[clamp(1.15rem,4.7vw,2.5rem)] tracking-[-0.01em] leading-[1.24] text-[var(--text-tertiary)] mt-2.5 sm:mt-3">
-                  {web2Data.heroSubtitle}
-                </span>
-              </h1>
-            </HeroItem>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-16 items-end">
+              {/* Left 7 Cols: Monumental Display Headline + CTAs */}
+              <div className="lg:col-span-7">
+                <HeroItem delay={0.07}>
+                  <h1>
+                    <span className="block font-display text-[clamp(1.75rem,6.2vw,4.35rem)] tracking-[0.01em] leading-[1.06] text-[var(--text-primary)]">
+                      {web2Data.roleTitle}.
+                    </span>
+                    <span className="block font-heading text-[clamp(1.15rem,2.6vw,2.2rem)] tracking-[-0.01em] leading-[1.24] text-[var(--text-tertiary)] mt-3 sm:mt-4">
+                      {web2Data.heroSubtitle}
+                    </span>
+                  </h1>
+                </HeroItem>
 
-            {/* Short Bio */}
-            <HeroItem delay={0.14}>
-              <p className="mt-6 sm:mt-8 text-[15.5px] sm:text-[19px] leading-[1.6] text-[var(--text-secondary)] max-w-[680px]">
-                {web2Data.shortBio}
-              </p>
-            </HeroItem>
+                {/* Clean Apple Pill Actions (Thumb-Friendly Grid on Mobile) */}
+                <HeroItem delay={0.18}>
+                  <div className="mt-7 sm:mt-9 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3.5">
+                    <motion.a
+                      whileTap={{ scale: 0.97 }}
+                      href="#contact"
+                      className="apple-pill-primary col-span-2 sm:col-span-1 inline-flex items-center justify-center px-6 min-h-[46px] text-[14.5px]"
+                    >
+                      Get in touch
+                    </motion.a>
 
-            {/* Clean Apple Pill Actions (Thumb-Friendly Grid on Mobile) */}
-            <HeroItem delay={0.2}>
-              <div className="mt-8 sm:mt-10 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3.5">
-                <motion.a
-                  whileTap={{ scale: 0.97 }}
-                  href="#contact"
-                  className="apple-pill-primary col-span-2 sm:col-span-1 inline-flex items-center justify-center px-6 min-h-[46px] text-[14.5px]"
-                >
-                  Get in touch
-                </motion.a>
+                    <motion.a
+                      whileTap={{ scale: 0.97 }}
+                      href={profileData.resumeUrl}
+                      download="Ebuka-Chinemerem-Resume.pdf"
+                      className="apple-pill-secondary inline-flex items-center justify-center gap-1.5 px-4 sm:px-6 min-h-[46px] text-[13.5px] sm:text-[14.5px] whitespace-nowrap"
+                    >
+                      <ArrowDownToLine className="w-4 h-4 opacity-75 shrink-0" />
+                      <span>Resume</span>
+                    </motion.a>
 
-                <motion.a
-                  whileTap={{ scale: 0.97 }}
-                  href={profileData.resumeUrl}
-                  download="Ebuka-Chinemerem-Resume.pdf"
-                  className="apple-pill-secondary inline-flex items-center justify-center gap-1.5 px-4 sm:px-6 min-h-[46px] text-[13.5px] sm:text-[14.5px] whitespace-nowrap"
-                >
-                  <ArrowDownToLine className="w-4 h-4 opacity-75 shrink-0" />
-                  <span>Resume</span>
-                </motion.a>
-
-                <motion.a
-                  whileTap={{ scale: 0.97 }}
-                  href="https://contra.com/ebukaarcryppted/work"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="apple-pill-secondary inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 min-h-[46px] text-[13.5px] sm:text-[14.5px] whitespace-nowrap"
-                >
-                  <span>Contra</span>
-                  <ArrowUpRight className="w-4 h-4 opacity-75 shrink-0" />
-                </motion.a>
+                    <motion.a
+                      whileTap={{ scale: 0.97 }}
+                      href="https://contra.com/ebukaarcryppted/work"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="apple-pill-secondary inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 min-h-[46px] text-[13.5px] sm:text-[14.5px] whitespace-nowrap"
+                    >
+                      <span>Contra</span>
+                      <ArrowUpRight className="w-4 h-4 opacity-75 shrink-0" />
+                    </motion.a>
+                  </div>
+                </HeroItem>
               </div>
-            </HeroItem>
+
+              {/* Right 5 Cols: Biography anchored cleanly across wide desktop */}
+              <HeroItem delay={0.14} className="lg:col-span-5 lg:pb-1">
+                <p className="text-[15.5px] sm:text-[17.5px] lg:text-[18px] leading-[1.65] text-[var(--text-secondary)]">
+                  {web2Data.shortBio}
+                </p>
+              </HeroItem>
+            </div>
           </div>
         </section>
 
-        {/* ================= KEYNOTE METRICS BENTO (2x2 on Mobile) ================= */}
-        <section className="pb-16 sm:pb-32">
-          <div className="max-w-[1080px] mx-auto px-4 sm:px-8">
+        {/* ================= KEYNOTE METRICS BENTO (Full Wide Canvas) ================= */}
+        <section className="pb-16 sm:pb-24">
+          <div className="w-full max-w-[1560px] mx-auto px-4 sm:px-8 lg:px-12">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
               {web2Data.achievements.map((metric, idx) => (
                 <Reveal key={metric.label} delay={idx * 0.06}>
@@ -115,9 +119,9 @@ export function Web2PortfolioView() {
         {/* ================= SPECIALTIES & FREELANCE SERVICES ================= */}
         <section
           id="specialties"
-          className="py-16 sm:py-28 border-t border-[var(--hairline)] scroll-mt-14"
+          className="py-16 sm:py-24 border-t border-[var(--hairline)] scroll-mt-14"
         >
-          <div className="max-w-[1080px] mx-auto px-4 sm:px-8">
+          <div className="w-full max-w-[1560px] mx-auto px-4 sm:px-8 lg:px-12">
             <Reveal className="max-w-[680px] mb-10 sm:mb-14">
               <p className="text-[13px] font-semibold text-[var(--text-tertiary)] mb-2.5">
                 Specialties & Freelance Services
@@ -170,9 +174,9 @@ export function Web2PortfolioView() {
         {/* ================= SOFTWARE & PRODUCTION WORKFLOW ================= */}
         <section
           id="workflow"
-          className="py-16 sm:py-28 border-t border-[var(--hairline)] scroll-mt-14"
+          className="py-16 sm:py-24 border-t border-[var(--hairline)] scroll-mt-14"
         >
-          <div className="max-w-[1080px] mx-auto px-4 sm:px-8">
+          <div className="w-full max-w-[1560px] mx-auto px-4 sm:px-8 lg:px-12">
             <Reveal className="max-w-[680px] mb-10 sm:mb-14">
               <p className="text-[13px] font-semibold text-[var(--text-tertiary)] mb-2.5">
                 Technical Skills & Pipeline
@@ -262,9 +266,9 @@ export function Web2PortfolioView() {
         {/* ================= WORK EXPERIENCE ================= */}
         <section
           id="experience"
-          className="py-16 sm:py-28 border-t border-[var(--hairline)] scroll-mt-14"
+          className="py-16 sm:py-24 border-t border-[var(--hairline)] scroll-mt-14"
         >
-          <div className="max-w-[1080px] mx-auto px-4 sm:px-8">
+          <div className="w-full max-w-[1560px] mx-auto px-4 sm:px-8 lg:px-12">
             <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 sm:mb-14">
               <div>
                 <p className="text-[13px] font-semibold text-[var(--text-tertiary)] mb-2.5">
