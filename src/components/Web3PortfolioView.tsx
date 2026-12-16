@@ -89,12 +89,6 @@ export function Web3PortfolioView() {
                         alt={`${org.company} logo`}
                         className="w-full h-full object-cover"
                       />
-                      {org.active && (
-                        <span
-                          className="absolute top-1 right-1 sm:top-1.5 sm:right-1.5 w-2 h-2 rounded-full bg-[#30D158] ring-2 ring-black/80"
-                          title="Active role"
-                        />
-                      )}
                     </motion.a>
                   ))}
 
@@ -255,8 +249,7 @@ export function Web3PortfolioView() {
                         </div>
 
                         {org.active ? (
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#30D158]/15 text-[#248A3D] dark:text-[#30D158] text-[11.5px] font-medium">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#30D158]" />
+                          <span className="apple-glass-pill inline-flex items-center px-2.5 py-0.5 text-[11.5px] font-medium text-[var(--text-primary)]">
                             Active
                           </span>
                         ) : (
@@ -288,7 +281,7 @@ export function Web3PortfolioView() {
                       </p>
 
                       {org.badgeMetric && (
-                        <div className="mt-3 inline-block px-2.5 py-1 rounded-full bg-[var(--pill-bg)] text-[11px] font-medium text-[var(--accent)]">
+                        <div className="apple-glass-pill mt-3 inline-block px-3 py-1 text-[11px] font-medium text-[var(--text-primary)]">
                           {org.badgeMetric}
                         </div>
                       )}
@@ -407,7 +400,7 @@ export function Web3PortfolioView() {
                               {exp.role}
                             </h3>
                             {exp.active && (
-                              <span className="px-2 py-0.5 rounded-full bg-[#30D158]/15 text-[#248A3D] dark:text-[#30D158] text-[11px] font-medium">
+                              <span className="apple-glass-pill px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-primary)]">
                                 Active
                               </span>
                             )}
@@ -453,7 +446,7 @@ export function Web3PortfolioView() {
                       (exp.highlights && exp.highlights.length > 0)) && (
                       <div className="pl-0 sm:pl-[3.75rem] space-y-2.5 max-w-[740px]">
                         {exp.badgeMetric && (
-                          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--pill-bg)] text-[11.5px] sm:text-[12px] font-medium text-[var(--accent)]">
+                          <div className="apple-glass-pill inline-flex items-center px-3 py-1 text-[11.5px] sm:text-[12px] font-medium text-[var(--text-primary)]">
                             {exp.badgeMetric}
                           </div>
                         )}

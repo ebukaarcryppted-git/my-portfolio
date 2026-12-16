@@ -295,7 +295,7 @@ export function Web2PortfolioView() {
                           {exp.period}
                         </span>
                         {exp.current && (
-                          <span className="px-2.5 py-0.5 rounded-full bg-[#30D158]/15 text-[#248A3D] dark:text-[#30D158] text-[11px] font-medium">
+                          <span className="apple-glass-pill px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-primary)]">
                             Current
                           </span>
                         )}
