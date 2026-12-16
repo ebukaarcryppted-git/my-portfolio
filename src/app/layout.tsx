@@ -29,8 +29,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+    { media: "(prefers-color-scheme: light)", color: "#F6FAFD" },
+    { media: "(prefers-color-scheme: dark)", color: "#0A1931" },
   ],
 };
 
@@ -67,7 +67,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="font-sans antialiased selection:bg-[#0071E3] selection:text-white">
+      <body className="font-sans antialiased selection:bg-[#4A7FA7] selection:text-[#F6FAFD]">
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>

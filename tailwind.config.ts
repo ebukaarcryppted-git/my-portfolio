@@ -15,15 +15,12 @@ const config: Config = {
         display: ["var(--font-bungee)", "sans-serif"],
       },
       colors: {
-        apple: {
-          blue: "#0071E3",
-          blueHover: "#0077ED",
-          blueDark: "#2997FF",
-          surface: "#F5F5F7",
-          surfaceDark: "#141416",
-          ink: "#1D1D1F",
-          secondary: "#6E6E73",
-          tertiary: "#86868B",
+        palette: {
+          navy: "#0A1931",
+          prussian: "#1A3D63",
+          steel: "#4A7FA7",
+          ice: "#B3CFE5",
+          arctic: "#F6FAFD",
         },
       },
       borderRadius: {

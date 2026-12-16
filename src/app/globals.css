@@ -2,50 +2,39 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Strict 5-Color Palette: #0A1931, #B3CFE5, #4A7FA7, #1A3D63, #F6FAFD */
+/* Zero transparency, zero gradients, zero shadows, zero 3D bottom ledges */
+
 :root {
-  --page-bg: #f2f3f5;
-  --surface-1: #ffffff;
-  --surface-2: #e7e9ee;
-  --surface-contrast: #242a34;
-  --surface-contrast-card: #323a47;
-  --surface-contrast-border: #475263;
-  --surface-contrast-depth: #14181f;
-  --text-primary: #14171d;
-  --text-secondary: #535a68;
-  --text-tertiary: #757e8f;
-  --border-solid: #d5d9e2;
-  --border-strong: #b8c0cf;
-  --card-depth: #c3cad8;
-  --accent: #0071e3;
-  --accent-hover: #005ec0;
-  --accent-depth: #004b99;
-  --coral: #e88479;
-  --coral-depth: #b95e54;
-  --pill-bg: #e5e8ef;
-  --pill-active-bg: #ffffff;
+  --page-bg: #F6FAFD;
+  --surface-1: #B3CFE5;
+  --surface-card: #F6FAFD;
+  --surface-alt: #B3CFE5;
+  --surface-navy: #0A1931;
+  --surface-prussian: #1A3D63;
+  --surface-steel: #4A7FA7;
+  --text-primary: #0A1931;
+  --text-secondary: #1A3D63;
+  --text-tertiary: #4A7FA7;
+  --border-solid: #B3CFE5;
+  --border-strong: #4A7FA7;
+  --accent: #4A7FA7;
 }
 
 .dark {
-  --page-bg: #0c0e12;
-  --surface-1: #171b22;
-  --surface-2: #222833;
-  --surface-contrast: #1b2029;
-  --surface-contrast-card: #262d39;
-  --surface-contrast-border: #3a4456;
-  --surface-contrast-depth: #080a0d;
-  --text-primary: #f4f6fa;
-  --text-secondary: #a8b1c2;
-  --text-tertiary: #7c8698;
-  --border-solid: #2b3342;
-  --border-strong: #414d63;
-  --card-depth: #05070a;
-  --accent: #2997ff;
-  --accent-hover: #4ca9ff;
-  --accent-depth: #0d5da8;
-  --coral: #e88479;
-  --coral-depth: #9f4b42;
-  --pill-bg: #202631;
-  --pill-active-bg: #323a49;
+  --page-bg: #0A1931;
+  --surface-1: #1A3D63;
+  --surface-card: #1A3D63;
+  --surface-alt: #0A1931;
+  --surface-navy: #0A1931;
+  --surface-prussian: #1A3D63;
+  --surface-steel: #4A7FA7;
+  --text-primary: #F6FAFD;
+  --text-secondary: #B3CFE5;
+  --text-tertiary: #4A7FA7;
+  --border-solid: #1A3D63;
+  --border-strong: #4A7FA7;
+  --accent: #B3CFE5;
 }
 
 html {
@@ -60,7 +49,7 @@ body {
   background-color: var(--page-bg);
   color: var(--text-primary);
   font-family: var(--font-viga), sans-serif;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
   overflow-x: hidden;
   padding-bottom: env(safe-area-inset-bottom);
 }
@@ -79,89 +68,81 @@ button {
   touch-action: manipulation;
 }
 
-/* Solid 3D Floating Bento Slab (Zero Shadow, Zero Transparency, Zero Gradient) */
-.bento-3d-card {
-  background-color: var(--surface-1);
-  border-style: solid;
-  border-width: 2px 2px 7px 2px;
-  border-color: var(--border-solid);
-  border-bottom-color: var(--card-depth);
+/* Stationary Flat Bento Cards — strictly from the 5-color palette, no 3D bottom ledge */
+.bento-flat-card {
+  background-color: var(--surface-card);
+  border: 1.5px solid var(--border-strong);
   border-radius: 24px;
   transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
-.bento-3d-card:hover {
-  border-color: var(--border-strong);
-  border-bottom-color: var(--accent);
-}
-
-.bento-3d-accent {
-  background-color: var(--accent);
-  color: #ffffff;
-  border-style: solid;
-  border-width: 2px 2px 7px 2px;
-  border-color: var(--accent-hover);
-  border-bottom-color: var(--accent-depth);
+.bento-flat-ice {
+  background-color: #B3CFE5;
+  color: #0A1931;
+  border: 1.5px solid #4A7FA7;
   border-radius: 24px;
 }
 
-.bento-3d-dark {
-  background-color: var(--surface-contrast);
-  color: #ffffff;
-  border-style: solid;
-  border-width: 2px 2px 7px 2px;
-  border-color: var(--surface-contrast-border);
-  border-bottom-color: var(--surface-contrast-depth);
+.bento-flat-steel {
+  background-color: #4A7FA7;
+  color: #F6FAFD;
+  border: 1.5px solid #1A3D63;
   border-radius: 24px;
 }
 
-.bento-3d-hero-card {
-  background-color: var(--surface-contrast-card);
-  color: #ffffff;
-  border-style: solid;
-  border-width: 2px 2px 6px 2px;
-  border-color: var(--surface-contrast-border);
-  border-bottom-color: var(--surface-contrast-depth);
-  border-radius: 20px;
+.bento-flat-prussian {
+  background-color: #1A3D63;
+  color: #F6FAFD;
+  border: 1.5px solid #4A7FA7;
+  border-radius: 24px;
 }
 
-/* Solid Flat Opaque Pills (Zero Shadow, Zero Transparency) */
-.solid-pill-primary {
-  background-color: var(--accent);
-  color: #ffffff;
-  border: 2px solid var(--accent);
-  border-bottom-width: 4px;
-  border-bottom-color: var(--accent-depth);
+.bento-flat-navy {
+  background-color: #0A1931;
+  color: #F6FAFD;
+  border: 1.5px solid #1A3D63;
+  border-radius: 24px;
+}
+
+/* Image-1 Reference Capsule Button System */
+/* Outer dark #0A1931 stadium track + bright solid #B3CFE5 inner active pill + dark #1A3D63 circle slots */
+.capsule-track {
+  background-color: #0A1931;
+  border: 1.5px solid #4A7FA7;
+  border-radius: 9999px;
+  padding: 5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.capsule-pill-active {
+  background-color: #B3CFE5;
+  color: #0A1931;
   border-radius: 9999px;
   font-weight: 500;
-  transition: background-color 0.2s ease, transform 0.15s ease;
+  transition: background-color 0.18s ease, color 0.18s ease;
 }
 
-.solid-pill-primary:hover {
-  background-color: var(--accent-hover);
+.capsule-pill-active:hover {
+  background-color: #F6FAFD;
+  color: #0A1931;
 }
 
-.solid-pill-secondary {
-  background-color: var(--surface-1);
-  color: var(--text-primary);
-  border: 2px solid var(--border-solid);
-  border-bottom-width: 4px;
-  border-bottom-color: var(--card-depth);
+.capsule-circle-slot {
+  background-color: #1A3D63;
+  color: #B3CFE5;
+  border: 1px solid #4A7FA7;
   border-radius: 9999px;
-  font-weight: 500;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.18s ease, color 0.18s ease;
 }
 
-.solid-pill-secondary:hover {
-  border-color: var(--border-strong);
-  background-color: var(--surface-2);
-}
-
-.solid-status-pill {
-  background-color: var(--surface-1);
-  color: var(--text-primary);
-  border: 2px solid var(--border-solid);
-  border-radius: 9999px;
+.capsule-circle-slot:hover {
+  background-color: #4A7FA7;
+  color: #F6FAFD;
 }
 
 .no-scrollbar::-webkit-scrollbar {
