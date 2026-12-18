@@ -35,35 +35,35 @@ const WEB3_HERO_CARDS = [
     title: "Business Dev",
     list: "Deal flow, GTM strategy, ecosystem outreach",
     icon: Network,
-    span: "sm:col-span-2",
+    span: "col-span-1 sm:col-span-2",
     tone: "prussian" as const,
   },
   {
     title: "Collaborations",
     list: "Alpha activations, launch campaigns, NFTs",
     icon: Handshake,
-    span: "sm:col-span-2",
+    span: "col-span-1 sm:col-span-2",
     tone: "ice" as const,
   },
   {
     title: "Partnerships",
     list: "Partner alignment & co-marketing execution",
     icon: ShieldCheck,
-    span: "sm:col-span-2",
+    span: "col-span-1 sm:col-span-2",
     tone: "prussian-featured" as const,
   },
   {
     title: "Multi-Chain Scope",
     list: "BTC, ETH, Robinhood, startup Web3 projects & other chains",
     icon: Blocks,
-    span: "sm:col-span-3",
+    span: "col-span-1 sm:col-span-3",
     tone: "steel" as const,
   },
   {
     title: "Community Ops",
     list: "Moderation structure, holder trust & active growth",
     icon: Users,
-    span: "sm:col-span-3",
+    span: "col-span-2 sm:col-span-3",
     tone: "prussian" as const,
   },
 ];
@@ -192,8 +192,8 @@ export function Web3PortfolioView() {
                       </div>
                     </div>
 
-                    {/* 5-Card Bento Mosaic (3 Top + 2 Wide Bottom) */}
-                    <div className="grid grid-cols-1 sm:grid-cols-6 gap-3 relative z-10">
+                    {/* 5-Card Bento Mosaic (2+2+1 on Mobile, 3 Top + 2 Wide Bottom on Tablet/Desktop) */}
+                    <div className="grid grid-cols-2 sm:grid-cols-6 gap-2.5 sm:gap-3 relative z-10">
                       {WEB3_HERO_CARDS.map((card) => {
                         const IconComponent = card.icon;
                         const isIce = card.tone === "ice";
@@ -202,7 +202,7 @@ export function Web3PortfolioView() {
                         return (
                           <div
                             key={card.title}
-                            className={`${card.span} rounded-[20px] p-4 flex flex-col justify-between min-h-[136px] border ${
+                            className={`${card.span} rounded-[18px] sm:rounded-[20px] p-3.5 sm:p-4 flex flex-col justify-between min-h-[114px] sm:min-h-[136px] border ${
                               isIce
                                 ? "bg-[#B3CFE5] border-[#4A7FA7] text-[#0A1931]"
                                 : isSteel
@@ -212,18 +212,18 @@ export function Web3PortfolioView() {
                                 : "bg-[#1A3D63] border-[#4A7FA7] text-[#F6FAFD]"
                             }`}
                           >
-                            <div className="flex items-center gap-2.5 mb-2">
+                            <div className="flex items-center gap-2 mb-1.5 sm:mb-2">
                               <span
-                                className={`w-8 h-8 rounded-full inline-flex items-center justify-center shrink-0 ${
+                                className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full inline-flex items-center justify-center shrink-0 ${
                                   isIce
                                     ? "bg-[#0A1931] text-[#F6FAFD]"
                                     : "bg-[#B3CFE5] text-[#0A1931]"
                                 }`}
                               >
-                                <IconComponent className="w-4 h-4" />
+                                <IconComponent className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                               </span>
                               <h3
-                                className={`font-heading text-[15.5px] leading-tight ${
+                                className={`font-heading text-[13.5px] sm:text-[15.5px] leading-tight ${
                                   isIce ? "text-[#0A1931]" : "text-[#F6FAFD]"
                                 }`}
                               >
@@ -231,7 +231,7 @@ export function Web3PortfolioView() {
                               </h3>
                             </div>
                             <p
-                              className={`text-[12px] leading-relaxed ${
+                              className={`text-[11.5px] sm:text-[12px] leading-snug sm:leading-relaxed ${
                                 isIce
                                   ? "text-[#1A3D63]"
                                   : isSteel

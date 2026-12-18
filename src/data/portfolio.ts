@@ -455,7 +455,7 @@ export const aiVideoData = {
   heroSubtitle:
     "Narrative AI films, brand commercials, continuous one-take sequences, and engineered prompt pipelines.",
   shortBio:
-    "AI Video Producer and Prompt Engineer crafting narrative short films, luxury brand commercials, one-take action sequences, and 3D character series. Combining consistent character and world sheets in Seedream 5.5 and Seedance 2.5 with Kling AI, Google Flow, ElevenLabs Flow, Invideo AI, and 4K CapCut post-production.",
+    "AI Video Producer and Prompt Engineer crafting narrative short films, luxury brand commercials, one-take action sequences, and 3D character series. Combining consistent character and world sheets in Midjourney, Seedream 5.5, and Seedance 2.5 with Kling AI, Omni, Happywan, Runway, Google Flow, ElevenLabs, Invideo AI, and 4K CapCut post-production.",
   contraWorkUrl: "https://contra.com/ebukaarcryppted/work",
   instagramUrl: "https://www.instagram.com/blu3aquafina/",
   stats: [
@@ -465,14 +465,15 @@ export const aiVideoData = {
       detail: "AI short films, brand commercials, and motion experiments on Contra & IG",
     },
     {
-      value: "5.8K+",
-      label: "Workflow post views",
-      detail: "Featured AI film & production workflow breakdowns on Contra",
+      value: "10M+",
+      label: "Views & reach",
+      detail: "Across AI films, reels, and creative workflows on Contra and Instagram",
     },
     {
-      value: "10+",
+      value: "15+",
       label: "GenAI tools in stack",
-      detail: "Seedance 2.5, Seedream 5.5, Kling AI, Google Flow, ElevenLabs, Invideo, Cantina",
+      detail:
+        "Seedance, Kling, Omni, Happywan, Runway, Midjourney, Google Flow, ElevenLabs, Invideo, Cantina",
     },
     {
       value: "4K",
@@ -507,10 +508,10 @@ export const aiVideoData = {
       id: "aureveil-luxury",
       title: "Aureveil: The Golden Awakening — Luxury Brand Ad",
       category: "Commercial & Brand",
-      highlight: "ElevenLabs Flow + IG Reel",
+      highlight: "ElevenLabs + IG Reel",
       summary:
-        "Luxury handbag and perfume commercial campaign created through an automated ElevenLabs Creative Flow template for repeatable high-end product launches.",
-      tools: ["ElevenLabs Flow", "AI Commercial", "Brand Storytelling"],
+        "Luxury handbag and perfume commercial campaign created through an automated ElevenLabs creative workflow for repeatable high-end product launches.",
+      tools: ["ElevenLabs", "AI Commercial", "Brand Storytelling"],
       href: "https://contra.com/p/E2oUmXkl-this-is-how-i-used",
       secondaryHref: "https://www.instagram.com/reel/DYj04oLoh0e/",
       secondaryLabel: "Instagram Reel",
@@ -573,24 +574,24 @@ export const aiVideoData = {
   pipeline: [
     {
       phase: "Stage 1 · World & Character Bible",
-      tools: "Seedream 5.5, Recraft & Envato ImageGen",
+      tools: "Midjourney, Seedream 5.5 & Recraft",
       subtitle: "Visual Consistency & Reference Sheets",
       description:
         "Locking character faces, wardrobes, props, and locations with structured prompt bibles before generating motion.",
     },
     {
       phase: "Stage 2 · Scene & Motion Synthesis",
-      tools: "Seedance 2.5, Kling AI, Google Flow & Cantina",
+      tools: "Seedance 2.5, Kling, Omni, Happywan, Runway & Flow",
       subtitle: "Rapid 480p Drafts to Cinematic Shots",
       description:
-        "Iterating camera movement, blocking, and continuous one-take transitions rapidly at 480p before upscaling approved takes.",
+        "Iterating camera movement, blocking, and continuous one-take transitions rapidly before upscaling approved takes.",
     },
     {
       phase: "Stage 3 · AI Audio & Agent Effects",
-      tools: "ElevenLabs Flow, Invideo AI & Renoise",
+      tools: "ElevenLabs, Invideo AI & Renoise",
       subtitle: "Voiceover, Foley & Custom Visual Hooks",
       description:
-        "Layering expressive AI voiceovers, commercial audio flows, agent-driven transition effects, and tactile sound design.",
+        "Layering expressive AI voiceovers, commercial audio pipelines, agent-driven transition effects, and tactile sound design.",
     },
     {
       phase: "Stage 4 · 4K Editorial Finish",

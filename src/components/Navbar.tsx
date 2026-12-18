@@ -2,16 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import {
-  ArrowDownToLine,
-  Globe,
-  Menu,
-  Moon,
-  Sparkles,
-  Sun,
-  Video,
-  X,
-} from "lucide-react";
+import { ArrowDownToLine, Menu, Moon, Sun, X } from "lucide-react";
 import { profileData } from "@/data/portfolio";
 import { useTheme } from "@/components/ThemeProvider";
 
@@ -25,11 +16,10 @@ const PAGE_TABS: {
   id: PortfolioPageId;
   label: string;
   href: string;
-  icon: React.ComponentType<{ className?: string }>;
 }[] = [
-  { id: "web2", label: "Video Editor", href: "/", icon: Video },
-  { id: "ai", label: "AI Video Creator", href: "/ai-video/", icon: Sparkles },
-  { id: "web3", label: "Web3", href: "/web3/", icon: Globe },
+  { id: "web2", label: "Video Editor", href: "/" },
+  { id: "ai", label: "AI Video Creator", href: "/ai-video/" },
+  { id: "web3", label: "Web3", href: "/web3/" },
 ];
 
 export function Navbar({ activePage }: NavbarProps) {
@@ -67,7 +57,7 @@ export function Navbar({ activePage }: NavbarProps) {
   return (
     <header className="sticky top-0 z-50 bg-[var(--page-bg)] border-b border-[var(--border-strong)]">
       <div className="w-full max-w-[1560px] mx-auto px-3 sm:px-8 lg:px-12 py-2.5 md:py-0 md:h-16 flex flex-col md:flex-row md:items-center md:justify-between gap-2 md:gap-4">
-        {/* Top Row on Mobile / Left Cluster on Desktop: ebukaar + 3-Page Switcher right beside ebukaar */}
+        {/* Top Row on Mobile / Left Cluster on Desktop: ebukaar + Icon-Free 3-Page Switcher */}
         <div className="flex items-center justify-between md:justify-start gap-3 sm:gap-5">
           <div className="flex items-center gap-3 sm:gap-4 min-w-0">
             <Link
@@ -77,13 +67,12 @@ export function Navbar({ activePage }: NavbarProps) {
               {profileData.displayName}
             </Link>
 
-            {/* Desktop 3-Page Capsule Switcher positioned directly beside ebukaar */}
+            {/* Desktop 3-Page Capsule Switcher (No Icons) */}
             <nav
               aria-label="Switch portfolio page"
               className="hidden md:inline-flex capsule-track shrink-0"
             >
               {PAGE_TABS.map((tab) => {
-                const Icon = tab.icon;
                 const isActive = activePage === tab.id;
                 return (
                   <Link
@@ -91,11 +80,10 @@ export function Navbar({ activePage }: NavbarProps) {
                     href={tab.href}
                     className={
                       isActive
-                        ? "capsule-pill-active inline-flex items-center gap-2 px-4 py-1.5 text-[12.5px] whitespace-nowrap"
-                        : "capsule-circle-slot px-3.5 py-1.5 text-[12px] gap-1.5 whitespace-nowrap"
+                        ? "capsule-pill-active inline-flex items-center justify-center px-4 py-1.5 text-[12.5px] whitespace-nowrap"
+                        : "capsule-circle-slot px-3.5 py-1.5 text-[12px] whitespace-nowrap"
                     }
                   >
-                    <Icon className="w-3.5 h-3.5 shrink-0" />
                     <span>{tab.label}</span>
                   </Link>
                 );
@@ -109,7 +97,7 @@ export function Navbar({ activePage }: NavbarProps) {
               type="button"
               onClick={toggleTheme}
               aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-              className="capsule-circle-slot w-7 h-7"
+              className="capsule-circle-slot w-8 h-8"
             >
               {theme === "dark" ? (
                 <Sun className="w-3.5 h-3.5" />
@@ -122,7 +110,7 @@ export function Navbar({ activePage }: NavbarProps) {
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label="Toggle menu"
-              className="capsule-pill-active w-8 h-7 inline-flex items-center justify-center"
+              className="capsule-pill-active w-9 h-8 inline-flex items-center justify-center"
             >
               {mobileOpen ? (
                 <X className="w-3.5 h-3.5" />
@@ -133,13 +121,12 @@ export function Navbar({ activePage }: NavbarProps) {
           </div>
         </div>
 
-        {/* Mobile 3-Page Capsule Switcher Row (Full Labels, Swipeable if Ultra-Narrow, Zero Clipping) */}
+        {/* Mobile 3-Page Capsule Switcher Row (No Icons — Fits 320px-430px Cleanly) */}
         <nav
           aria-label="Switch portfolio page"
           className="flex md:hidden capsule-track !p-1 !gap-1 w-full justify-between overflow-x-auto no-scrollbar"
         >
           {PAGE_TABS.map((tab) => {
-            const Icon = tab.icon;
             const isActive = activePage === tab.id;
             return (
               <Link
@@ -147,11 +134,10 @@ export function Navbar({ activePage }: NavbarProps) {
                 href={tab.href}
                 className={
                   isActive
-                    ? "capsule-pill-active flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 text-[11.5px] whitespace-nowrap"
-                    : "capsule-circle-slot flex-1 px-2.5 py-1.5 text-[11.5px] gap-1 whitespace-nowrap"
+                    ? "capsule-pill-active flex-1 inline-flex items-center justify-center px-3 py-1.5 text-[12px] whitespace-nowrap"
+                    : "capsule-circle-slot flex-1 px-3 py-1.5 text-[12px] whitespace-nowrap"
                 }
               >
-                <Icon className="w-3 h-3 shrink-0" />
                 <span>{tab.label}</span>
               </Link>
             );

@@ -33,35 +33,35 @@ const AI_HERO_BENTO_CARDS = [
     title: "AI Commercials",
     list: "Luxury brand ad flows, product launches, social reels",
     icon: Sparkles,
-    span: "sm:col-span-2",
+    span: "col-span-1 sm:col-span-2",
     tone: "prussian" as const,
   },
   {
     title: "One-Take Action",
     list: "Continuous chases & seamless VFX clips",
     icon: Camera,
-    span: "sm:col-span-2",
+    span: "col-span-1 sm:col-span-2",
     tone: "ice" as const,
   },
   {
     title: "3D & Characters",
     list: "Cantina 3D rigs & episodic micro-series",
     icon: Bot,
-    span: "sm:col-span-2",
+    span: "col-span-1 sm:col-span-2",
     tone: "prussian-featured" as const,
   },
   {
     title: "Narrative AI Films",
     list: "Character reference bibles, 4K story arcs, genre shorts",
     icon: Film,
-    span: "sm:col-span-3",
+    span: "col-span-1 sm:col-span-3",
     tone: "steel" as const,
   },
   {
     title: "Voice & Agent FX",
-    list: "ElevenLabs Flow, Invideo Agent Two & SFX",
+    list: "ElevenLabs, Invideo Agent Two & SFX",
     icon: Wand2,
-    span: "sm:col-span-3",
+    span: "col-span-2 sm:col-span-3",
     tone: "prussian" as const,
   },
 ];
@@ -69,8 +69,12 @@ const AI_HERO_BENTO_CARDS = [
 const AI_HERO_ENGINES = [
   "Seedance 2.5",
   "Kling AI",
+  "Omni",
+  "Happywan",
+  "Runway",
+  "Midjourney",
   "Google Flow",
-  "ElevenLabs Flow",
+  "ElevenLabs",
 ];
 
 export function AiVideoPortfolioView() {
@@ -83,9 +87,17 @@ export function AiVideoPortfolioView() {
 
   const getMetricSpan = (idx: number) => {
     if (idx === 0) return "col-span-1 lg:col-span-5";
-    if (idx === 1) return "col-span-1 lg:col-span-7";
+    if (idx === 1) return "col-span-2 sm:col-span-1 lg:col-span-7";
     if (idx === 2) return "col-span-2 lg:col-span-7";
-    return "col-span-2 lg:col-span-5";
+    return "col-span-1 lg:col-span-5";
+  };
+
+  const getMetricMobileOrder = (idx: number) => {
+    // On 2-col mobile: pair compact 20+ (idx 0) & 4K (idx 3) on row 1, and full-width 10M+ (idx 1) & 15+ (idx 2) below!
+    if (idx === 0) return "order-1 lg:order-1";
+    if (idx === 3) return "order-2 lg:order-4";
+    if (idx === 1) return "order-3 lg:order-2";
+    return "order-4 lg:order-3";
   };
 
   const getMetricVariant = (
@@ -161,33 +173,35 @@ export function AiVideoPortfolioView() {
                     </p>
 
                     {/* Solid #F6FAFD Multi-Column Bar with Image-1 Capsule CTA */}
-                    <div className="rounded-[20px] sm:rounded-full bg-[#F6FAFD] text-[#0A1931] border border-[#B3CFE5] p-2 sm:pl-5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
-                      <div className="grid grid-cols-2 sm:flex sm:items-center gap-3 sm:gap-5 px-2 sm:px-0 py-1 sm:py-0">
-                        <div>
+                    <div className="rounded-[22px] bg-[#F6FAFD] text-[#0A1931] border border-[#B3CFE5] p-3 sm:pl-5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                      <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-5 px-1 sm:px-0 min-w-0 flex-1">
+                        <div className="min-w-0 flex-1">
                           <div className="text-[11px] text-[#4A7FA7]">
                             Engines
                           </div>
-                          <div className="text-[12.5px] font-heading text-[#0A1931] inline-flex items-center gap-1">
-                            <span>Seedance &amp; Kling</span>
-                            <ChevronDown className="w-3.5 h-3.5 text-[#4A7FA7]" />
+                          <div className="text-[12px] sm:text-[12.5px] font-heading text-[#0A1931] leading-snug inline-flex items-center gap-1 flex-wrap">
+                            <span>
+                              Seedance, Kling, Omni, Happywan, Runway, Midjourney, etc.
+                            </span>
+                            <ChevronDown className="w-3.5 h-3.5 text-[#4A7FA7] shrink-0" />
                           </div>
                         </div>
                         <span
-                          className="hidden sm:inline-block h-6 w-[1px] bg-[#B3CFE5]"
+                          className="hidden sm:inline-block h-7 w-[1px] bg-[#B3CFE5] shrink-0"
                           aria-hidden="true"
                         />
-                        <div>
+                        <div className="shrink-0">
                           <div className="text-[11px] text-[#4A7FA7]">
                             Delivery
                           </div>
-                          <div className="text-[12.5px] font-heading text-[#0A1931] inline-flex items-center gap-1">
+                          <div className="text-[12px] sm:text-[12.5px] font-heading text-[#0A1931] inline-flex items-center gap-1">
                             <span>Up to 4K Master</span>
                             <ChevronDown className="w-3.5 h-3.5 text-[#4A7FA7]" />
                           </div>
                         </div>
                       </div>
 
-                      <div className="capsule-track justify-between sm:justify-start">
+                      <div className="capsule-track justify-between sm:justify-start shrink-0">
                         <a
                           href="#contact"
                           className="capsule-pill-active w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 text-[13px] whitespace-nowrap"
@@ -209,8 +223,8 @@ export function AiVideoPortfolioView() {
                       </div>
                     </div>
 
-                    {/* 5-Card Bento Mosaic */}
-                    <div className="grid grid-cols-1 sm:grid-cols-6 gap-3 relative z-10">
+                    {/* 5-Card Bento Mosaic (2+2+1 on Mobile, 3 Top + 2 Wide Bottom on Tablet/Desktop) */}
+                    <div className="grid grid-cols-2 sm:grid-cols-6 gap-2.5 sm:gap-3 relative z-10">
                       {AI_HERO_BENTO_CARDS.map((card) => {
                         const IconComponent = card.icon;
                         const isIce = card.tone === "ice";
@@ -219,7 +233,7 @@ export function AiVideoPortfolioView() {
                         return (
                           <div
                             key={card.title}
-                            className={`${card.span} rounded-[20px] p-4 flex flex-col justify-between min-h-[136px] border ${
+                            className={`${card.span} rounded-[18px] sm:rounded-[20px] p-3.5 sm:p-4 flex flex-col justify-between min-h-[114px] sm:min-h-[136px] border ${
                               isIce
                                 ? "bg-[#B3CFE5] border-[#4A7FA7] text-[#0A1931]"
                                 : isSteel
@@ -229,18 +243,18 @@ export function AiVideoPortfolioView() {
                                 : "bg-[#1A3D63] border-[#4A7FA7] text-[#F6FAFD]"
                             }`}
                           >
-                            <div className="flex items-center gap-2.5 mb-2">
+                            <div className="flex items-center gap-2 mb-1.5 sm:mb-2">
                               <span
-                                className={`w-8 h-8 rounded-full inline-flex items-center justify-center shrink-0 ${
+                                className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full inline-flex items-center justify-center shrink-0 ${
                                   isIce
                                     ? "bg-[#0A1931] text-[#F6FAFD]"
                                     : "bg-[#B3CFE5] text-[#0A1931]"
                                 }`}
                               >
-                                <IconComponent className="w-4 h-4" />
+                                <IconComponent className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                               </span>
                               <h3
-                                className={`font-heading text-[15.5px] leading-tight ${
+                                className={`font-heading text-[13.5px] sm:text-[15.5px] leading-tight ${
                                   isIce ? "text-[#0A1931]" : "text-[#F6FAFD]"
                                 }`}
                               >
@@ -248,7 +262,7 @@ export function AiVideoPortfolioView() {
                               </h3>
                             </div>
                             <p
-                              className={`text-[12px] leading-relaxed ${
+                              className={`text-[11.5px] sm:text-[12px] leading-snug sm:leading-relaxed ${
                                 isIce
                                   ? "text-[#1A3D63]"
                                   : isSteel
@@ -336,7 +350,7 @@ export function AiVideoPortfolioView() {
                       </div>
                       <div className="flex flex-wrap items-center gap-2.5 mt-1">
                         <span className="font-heading text-[15px] text-[#0A1931]">
-                          20+ AI Builds · 5.8K+ Views
+                          20+ AI Builds · 10M+ Views
                         </span>
                         <a
                           href="#contact"
@@ -349,13 +363,13 @@ export function AiVideoPortfolioView() {
                   </div>
                 </div>
 
-                {/* Right 7 Columns: 4 Core AI Engine Tiles tucked into the Stepped Shelf */}
+                {/* Right 7 Columns: 8 Core AI Engine Tiles tucked into the Stepped Shelf */}
                 <div className="lg:col-span-7 pt-5 lg:pt-6 lg:pl-10">
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
                     {AI_HERO_ENGINES.map((engine) => (
                       <div
                         key={engine}
-                        className="h-16 sm:h-20 rounded-[18px] bg-[#B3CFE5] border border-[#4A7FA7] flex items-center justify-center px-3 font-heading text-[13.5px] sm:text-[14.5px] text-[#0A1931] text-center"
+                        className="h-12 sm:h-14 rounded-[16px] bg-[#B3CFE5] border border-[#4A7FA7] flex items-center justify-center px-2.5 font-heading text-[12.5px] sm:text-[13.5px] text-[#0A1931] text-center"
                       >
                         {engine}
                       </div>
@@ -375,7 +389,10 @@ export function AiVideoPortfolioView() {
                 const variant = getMetricVariant(idx);
                 const isLightTile = variant === "ice";
                 return (
-                  <div key={metric.label} className={getMetricSpan(idx)}>
+                  <div
+                    key={metric.label}
+                    className={`${getMetricSpan(idx)} ${getMetricMobileOrder(idx)}`}
+                  >
                     <BentoCard
                       variant={variant}
                       className="p-4 sm:p-8 flex flex-col justify-between min-h-[144px] sm:min-h-[196px] h-full"
