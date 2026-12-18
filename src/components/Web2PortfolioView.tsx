@@ -4,9 +4,11 @@ import React from "react";
 import {
   ArrowDownToLine,
   ArrowUpRight,
+  BookOpen,
   ChevronDown,
   Clapperboard,
   Film,
+  Layers,
   Mail,
   Sliders,
   Sparkles,
@@ -22,19 +24,36 @@ const HERO_SERVICE_CARDS = [
     title: "Commercials",
     list: "Brand spots, paid social ads, promo campaigns",
     icon: Film,
-    featured: false,
+    span: "sm:col-span-3",
+    tone: "prussian" as const,
+  },
+  {
+    title: "Narrative",
+    list: "Story-driven arcs, emotional pacing, visual continuity",
+    icon: BookOpen,
+    span: "sm:col-span-3",
+    tone: "steel" as const,
+  },
+  {
+    title: "Short & Long-Form",
+    list: "Vertical reels, shorts, and full episodes",
+    icon: Layers,
+    span: "sm:col-span-2",
+    tone: "ice" as const,
   },
   {
     title: "YouTube & Reels",
-    list: "Retention pacing, viral hooks, product reveals",
+    list: "Retention hooks, watch-time structure, reveals",
     icon: Clapperboard,
-    featured: true,
+    span: "sm:col-span-2",
+    tone: "prussian-featured" as const,
   },
   {
     title: "Sound & Color",
     list: "Dynamic sound design, grading, ElevenLabs AI",
     icon: Sliders,
-    featured: false,
+    span: "sm:col-span-2",
+    tone: "prussian" as const,
   },
 ];
 
@@ -99,7 +118,7 @@ export function Web2PortfolioView() {
                         <Sparkles className="w-3.5 h-3.5" />
                       </span>
                       <span className="font-heading text-[12.5px] text-[#F6FAFD] tracking-wide">
-                        Web2 · Video Studio
+                        Video Editor · Post Studio
                       </span>
                     </div>
 
@@ -167,28 +186,53 @@ export function Web2PortfolioView() {
                       </div>
                     </div>
 
-                    {/* 3 Horizontal Stationary Service Cards */}
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 relative z-10">
+                    {/* 5-Card Bento Mosaic inside Hero */}
+                    <div className="grid grid-cols-1 sm:grid-cols-6 gap-3 relative z-10">
                       {HERO_SERVICE_CARDS.map((card) => {
                         const IconComponent = card.icon;
+                        const isIce = card.tone === "ice";
+                        const isSteel = card.tone === "steel";
+                        const isFeatured = card.tone === "prussian-featured";
                         return (
                           <div
                             key={card.title}
-                            className={`rounded-[20px] p-5 flex flex-col justify-between min-h-[168px] border ${
-                              card.featured
-                                ? "bg-[#1A3D63] border-[#B3CFE5]"
-                                : "bg-[#1A3D63] border-[#4A7FA7]"
+                            className={`${card.span} rounded-[20px] p-4 flex flex-col justify-between min-h-[136px] border ${
+                              isIce
+                                ? "bg-[#B3CFE5] border-[#4A7FA7] text-[#0A1931]"
+                                : isSteel
+                                ? "bg-[#4A7FA7] border-[#B3CFE5] text-[#F6FAFD]"
+                                : isFeatured
+                                ? "bg-[#1A3D63] border-[#B3CFE5] text-[#F6FAFD]"
+                                : "bg-[#1A3D63] border-[#4A7FA7] text-[#F6FAFD]"
                             }`}
                           >
-                            <div>
-                              <span className="w-9 h-9 rounded-full bg-[#B3CFE5] text-[#0A1931] inline-flex items-center justify-center mb-4">
+                            <div className="flex items-center gap-2.5 mb-2">
+                              <span
+                                className={`w-8 h-8 rounded-full inline-flex items-center justify-center shrink-0 ${
+                                  isIce
+                                    ? "bg-[#0A1931] text-[#F6FAFD]"
+                                    : "bg-[#B3CFE5] text-[#0A1931]"
+                                }`}
+                              >
                                 <IconComponent className="w-4 h-4" />
                               </span>
-                              <h3 className="font-heading text-[17px] text-[#F6FAFD]">
+                              <h3
+                                className={`font-heading text-[15.5px] leading-tight ${
+                                  isIce ? "text-[#0A1931]" : "text-[#F6FAFD]"
+                                }`}
+                              >
                                 {card.title}
                               </h3>
                             </div>
-                            <p className="text-[12.5px] text-[#B3CFE5] leading-relaxed mt-2">
+                            <p
+                              className={`text-[12px] leading-relaxed ${
+                                isIce
+                                  ? "text-[#1A3D63]"
+                                  : isSteel
+                                  ? "text-[#F6FAFD]"
+                                  : "text-[#B3CFE5]"
+                              }`}
+                            >
                               {card.list}
                             </p>
                           </div>
@@ -196,9 +240,9 @@ export function Web2PortfolioView() {
                       })}
                     </div>
 
-                    {/* Bottom-Right Direct Contact Line matching reference */}
+                    {/* Single Straight-Line Direct Contact Note */}
                     <div className="flex justify-start md:justify-end pt-1">
-                      <p className="text-[12px] text-[#B3CFE5] max-w-sm md:text-right leading-relaxed">
+                      <p className="text-[12px] text-[#B3CFE5] sm:whitespace-nowrap leading-relaxed">
                         Direct email{" "}
                         <span className="text-[#F6FAFD] font-medium">
                           {profileData.email}
@@ -344,11 +388,8 @@ export function Web2PortfolioView() {
               <p className="text-[13px] font-semibold text-[var(--text-tertiary)] mb-2.5">
                 Specialties &amp; Freelance Services
               </p>
-              <h2 className="font-heading text-[1.75rem] sm:text-[2.6rem] tracking-[-0.01em] leading-[1.12]">
-                Every format, cut for{" "}
-                <span className="text-[var(--text-tertiary)]">
-                  attention and clarity.
-                </span>
+              <h2 className="font-heading text-[1.75rem] sm:text-[2.6rem] tracking-[-0.01em] leading-[1.12] text-[var(--text-primary)]">
+                Every format, cut for attention and clarity.
               </h2>
               <p className="mt-3.5 sm:mt-4 text-[15px] sm:text-[17px] leading-[1.55] text-[var(--text-secondary)]">
                 {web2Data.freelanceServicesSummary}
@@ -423,11 +464,8 @@ export function Web2PortfolioView() {
               <p className="text-[13px] font-semibold text-[var(--text-tertiary)] mb-2.5">
                 Technical Skills &amp; Pipeline
               </p>
-              <h2 className="font-heading text-[1.75rem] sm:text-[2.6rem] tracking-[-0.01em] leading-[1.12]">
-                Precision tools.{" "}
-                <span className="text-[var(--text-tertiary)]">
-                  Predictable turnaround.
-                </span>
+              <h2 className="font-heading text-[1.75rem] sm:text-[2.6rem] tracking-[-0.01em] leading-[1.12] text-[var(--text-primary)]">
+                Precision tools. Predictable turnaround.
               </h2>
               <p className="mt-3.5 sm:mt-4 text-[15px] sm:text-[17px] leading-[1.55] text-[var(--text-secondary)]">
                 {web2Data.technicalSkillsSummary}

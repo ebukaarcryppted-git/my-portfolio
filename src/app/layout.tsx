@@ -35,9 +35,9 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "ebukaar — Full-Stack Video Editor & Web3 Partnerships",
+  title: "ebukaar — Video Editor, AI Video Creator & Web3 Partnerships",
   description:
-    "Portfolio of ebukaar (Ebuka Chinemerem): Full-Stack Video Editor (Web2) and Business Development, Collaboration and Partnership Manager (Web3).",
+    "Portfolio of ebukaar (Ebuka Chinemerem): Full-Stack Video Editor, AI Video Creator, and Web3 Business Development & Partnership Manager.",
 };
 
 export default function RootLayout({
@@ -48,7 +48,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${bungee.variable} ${russoOne.variable} ${viga.variable}`}
+      className={`dark ${bungee.variable} ${russoOne.variable} ${viga.variable}`}
       suppressHydrationWarning
     >
       <body
@@ -60,10 +60,10 @@ export default function RootLayout({
             __html: `
               try {
                 var t = localStorage.getItem('ebukaar-appearance');
-                if (t === 'dark') {
-                  document.documentElement.classList.add('dark');
-                } else {
+                if (t === 'light') {
                   document.documentElement.classList.remove('dark');
+                } else {
+                  document.documentElement.classList.add('dark');
                 }
               } catch (e) {}
             `,

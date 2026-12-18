@@ -7,6 +7,7 @@ import {
   Globe,
   Menu,
   Moon,
+  Sparkles,
   Sun,
   Video,
   X,
@@ -14,9 +15,22 @@ import {
 import { profileData } from "@/data/portfolio";
 import { useTheme } from "@/components/ThemeProvider";
 
+export type PortfolioPageId = "web2" | "ai" | "web3";
+
 interface NavbarProps {
-  activePage: "web2" | "web3";
+  activePage: PortfolioPageId;
 }
+
+const PAGE_TABS: {
+  id: PortfolioPageId;
+  label: string;
+  href: string;
+  icon: React.ComponentType<{ className?: string }>;
+}[] = [
+  { id: "web2", label: "Video Editor", href: "/", icon: Video },
+  { id: "ai", label: "AI Video Creator", href: "/ai-video/", icon: Sparkles },
+  { id: "web3", label: "Web3", href: "/web3/", icon: Globe },
+];
 
 export function Navbar({ activePage }: NavbarProps) {
   const { theme, toggleTheme } = useTheme();
@@ -30,6 +44,12 @@ export function Navbar({ activePage }: NavbarProps) {
           { label: "Experience", href: "#experience" },
           { label: "Contact", href: "#contact" },
         ]
+      : activePage === "ai"
+      ? [
+          { label: "AI Projects", href: "#projects" },
+          { label: "Pipeline", href: "#pipeline" },
+          { label: "Contact", href: "#contact" },
+        ]
       : [
           { label: "Organizations", href: "#organizations" },
           { label: "Focus", href: "#focus" },
@@ -37,52 +57,110 @@ export function Navbar({ activePage }: NavbarProps) {
           { label: "Contact", href: "#contact" },
         ];
 
+  const brandHref =
+    activePage === "web2"
+      ? "/"
+      : activePage === "ai"
+      ? "/ai-video/"
+      : "/web3/";
+
   return (
     <header className="sticky top-0 z-50 bg-[var(--page-bg)] border-b border-[var(--border-strong)]">
-      <div className="w-full max-w-[1560px] mx-auto px-3 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-1.5 sm:gap-4">
-        {/* Lowercase Wordmark */}
-        <Link
-          href={activePage === "web2" ? "/" : "/web3"}
-          className="font-heading lowercase text-[16.5px] sm:text-[20px] tracking-[-0.01em] text-[var(--text-primary)] whitespace-nowrap shrink-0"
-        >
-          {profileData.displayName}
-        </Link>
+      <div className="w-full max-w-[1560px] mx-auto px-3 sm:px-8 lg:px-12 py-2.5 md:py-0 md:h-16 flex flex-col md:flex-row md:items-center md:justify-between gap-2 md:gap-4">
+        {/* Top Row on Mobile / Left Cluster on Desktop: ebukaar + 3-Page Switcher right beside ebukaar */}
+        <div className="flex items-center justify-between md:justify-start gap-3 sm:gap-5">
+          <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+            <Link
+              href={brandHref}
+              className="font-heading lowercase text-[18px] sm:text-[20px] tracking-[-0.01em] text-[var(--text-primary)] whitespace-nowrap shrink-0"
+            >
+              {profileData.displayName}
+            </Link>
 
-        {/* Image-1 Style Capsule Track Switcher */}
+            {/* Desktop 3-Page Capsule Switcher positioned directly beside ebukaar */}
+            <nav
+              aria-label="Switch portfolio page"
+              className="hidden md:inline-flex capsule-track shrink-0"
+            >
+              {PAGE_TABS.map((tab) => {
+                const Icon = tab.icon;
+                const isActive = activePage === tab.id;
+                return (
+                  <Link
+                    key={tab.id}
+                    href={tab.href}
+                    className={
+                      isActive
+                        ? "capsule-pill-active inline-flex items-center gap-2 px-4 py-1.5 text-[12.5px] whitespace-nowrap"
+                        : "capsule-circle-slot px-3.5 py-1.5 text-[12px] gap-1.5 whitespace-nowrap"
+                    }
+                  >
+                    <Icon className="w-3.5 h-3.5 shrink-0" />
+                    <span>{tab.label}</span>
+                  </Link>
+                );
+              })}
+            </nav>
+          </div>
+
+          {/* Mobile Capsule Controls on Right of Row 1 */}
+          <div className="flex md:hidden capsule-track !p-1 !gap-1 shrink-0">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+              className="capsule-circle-slot w-7 h-7"
+            >
+              {theme === "dark" ? (
+                <Sun className="w-3.5 h-3.5" />
+              ) : (
+                <Moon className="w-3.5 h-3.5" />
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              aria-label="Toggle menu"
+              className="capsule-pill-active w-8 h-7 inline-flex items-center justify-center"
+            >
+              {mobileOpen ? (
+                <X className="w-3.5 h-3.5" />
+              ) : (
+                <Menu className="w-3.5 h-3.5" />
+              )}
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile 3-Page Capsule Switcher Row (Full Labels, Swipeable if Ultra-Narrow, Zero Clipping) */}
         <nav
-          aria-label="Switch portfolio track"
-          className="capsule-track !p-1 !gap-1 sm:!p-[5px] sm:!gap-1.5 shrink-0"
+          aria-label="Switch portfolio page"
+          className="flex md:hidden capsule-track !p-1 !gap-1 w-full justify-between overflow-x-auto no-scrollbar"
         >
-          <Link
-            href="/"
-            title="Web2 · Video Portfolio"
-            className={
-              activePage === "web2"
-                ? "capsule-pill-active inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-1 sm:py-1.5 text-[11.5px] sm:text-[12.5px] whitespace-nowrap"
-                : "capsule-circle-slot px-2.5 sm:px-3 py-1 sm:py-1.5 text-[11.5px] sm:text-[12px] gap-1 sm:gap-1.5 whitespace-nowrap"
-            }
-          >
-            <Video className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
-            <span>Web2</span>
-          </Link>
-
-          <Link
-            href="/web3"
-            title="Web3 · Partnerships Portfolio"
-            className={
-              activePage === "web3"
-                ? "capsule-pill-active inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-1 sm:py-1.5 text-[11.5px] sm:text-[12.5px] whitespace-nowrap"
-                : "capsule-circle-slot px-2.5 sm:px-3 py-1 sm:py-1.5 text-[11.5px] sm:text-[12px] gap-1 sm:gap-1.5 whitespace-nowrap"
-            }
-          >
-            <Globe className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
-            <span>Web3</span>
-          </Link>
+          {PAGE_TABS.map((tab) => {
+            const Icon = tab.icon;
+            const isActive = activePage === tab.id;
+            return (
+              <Link
+                key={tab.id}
+                href={tab.href}
+                className={
+                  isActive
+                    ? "capsule-pill-active flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 text-[11.5px] whitespace-nowrap"
+                    : "capsule-circle-slot flex-1 px-2.5 py-1.5 text-[11.5px] gap-1 whitespace-nowrap"
+                }
+              >
+                <Icon className="w-3 h-3 shrink-0" />
+                <span>{tab.label}</span>
+              </Link>
+            );
+          })}
         </nav>
 
-        {/* Desktop Links + Image-1 Style Action Capsule */}
-        <div className="hidden md:flex items-center gap-6 shrink-0">
-          <div className="flex items-center gap-5">
+        {/* Desktop Right Side: Section Links + Action Capsule */}
+        <div className="hidden md:flex items-center gap-5 lg:gap-6 shrink-0">
+          <div className="hidden xl:flex items-center gap-5">
             {navLinks.map((item) => (
               <a
                 key={item.href}
@@ -94,7 +172,6 @@ export function Navbar({ activePage }: NavbarProps) {
             ))}
           </div>
 
-          {/* Image-1 Capsule Dock: Expanded Resume Pill + Circular Theme Slot */}
           <div className="capsule-track">
             <a
               href={profileData.resumeUrl}
@@ -119,35 +196,6 @@ export function Navbar({ activePage }: NavbarProps) {
               )}
             </button>
           </div>
-        </div>
-
-        {/* Mobile Capsule Controls */}
-        <div className="flex md:hidden capsule-track !p-1 !gap-1 shrink-0">
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-            className="capsule-circle-slot w-7 h-7"
-          >
-            {theme === "dark" ? (
-              <Sun className="w-3.5 h-3.5" />
-            ) : (
-              <Moon className="w-3.5 h-3.5" />
-            )}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            aria-label="Toggle menu"
-            className="capsule-pill-active w-8 h-7 inline-flex items-center justify-center"
-          >
-            {mobileOpen ? (
-              <X className="w-3.5 h-3.5" />
-            ) : (
-              <Menu className="w-3.5 h-3.5" />
-            )}
-          </button>
         </div>
       </div>
 

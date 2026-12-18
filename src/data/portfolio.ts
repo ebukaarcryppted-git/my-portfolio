@@ -52,7 +52,26 @@ export interface SocialLinkItem {
   handle: string;
   href?: string;
   copyValue?: string;
-  priority: "web2" | "web3" | "both";
+  priority: "web2" | "ai" | "web3" | "both";
+}
+
+export interface AiVideoProjectItem {
+  id: string;
+  title: string;
+  category: "Narrative & Action" | "Commercial & Brand" | "Character & Agent FX";
+  summary: string;
+  tools: string[];
+  href: string;
+  secondaryHref?: string;
+  secondaryLabel?: string;
+  highlight?: string;
+}
+
+export interface AiWorkflowStage {
+  phase: string;
+  tools: string;
+  subtitle: string;
+  description: string;
 }
 
 export const profileData = {
@@ -101,14 +120,14 @@ export const socialLinks: SocialLinkItem[] = [
     label: "Contra",
     handle: "ebukaarcryppted",
     href: "https://contra.com/ebukaarcryppted/work",
-    priority: "web2",
+    priority: "both",
   },
   {
     id: "instagram",
     label: "Instagram",
     handle: "@blu3aquafina",
     href: "https://www.instagram.com/blu3aquafina/",
-    priority: "web2",
+    priority: "ai",
   },
 ];
 
@@ -429,4 +448,159 @@ export const web3Data = {
   ctaTitle: "Let's build partnerships that last.",
   ctaCopy:
     "Open to full-time Business Development, Collaboration, and Partnership Manager roles as well as freelance campaigns.",
+};
+
+export const aiVideoData = {
+  roleTitle: "AI Video Creator",
+  heroSubtitle:
+    "Narrative AI films, brand commercials, continuous one-take sequences, and engineered prompt pipelines.",
+  shortBio:
+    "AI Video Producer and Prompt Engineer crafting narrative short films, luxury brand commercials, one-take action sequences, and 3D character series. Combining consistent character and world sheets in Seedream 5.5 and Seedance 2.5 with Kling AI, Google Flow, ElevenLabs Flow, Invideo AI, and 4K CapCut post-production.",
+  contraWorkUrl: "https://contra.com/ebukaarcryppted/work",
+  instagramUrl: "https://www.instagram.com/blu3aquafina/",
+  stats: [
+    {
+      value: "20+",
+      label: "Published AI builds",
+      detail: "AI short films, brand commercials, and motion experiments on Contra & IG",
+    },
+    {
+      value: "5.8K+",
+      label: "Workflow post views",
+      detail: "Featured AI film & production workflow breakdowns on Contra",
+    },
+    {
+      value: "10+",
+      label: "GenAI tools in stack",
+      detail: "Seedance 2.5, Seedream 5.5, Kling AI, Google Flow, ElevenLabs, Invideo, Cantina",
+    },
+    {
+      value: "4K",
+      label: "Master delivery",
+      detail: "Rapid 480p concept drafts scaled to 4K color-graded final cuts",
+    },
+  ],
+  projects: [
+    {
+      id: "christmas-ai-film",
+      title: "Mr. Grimbles — Narrative Christmas AI Film",
+      category: "Narrative & Action",
+      highlight: "3.3K+ Contra Post Views",
+      summary:
+        "Four-clip narrative Christmas AI short film reimagining Santa in an SUV. Built with character, item, and location reference sheets in Seedream 5.5, drafted at 480p in Seedance 2.5, upscaled to 4K, and edited in CapCut Desktop.",
+      tools: ["Seedream 5.5", "Seedance 2.5", "CapCut Desktop", "4K Upscale"],
+      href: "https://contra.com/p/3qBobe23-creating-a-christmas-ai-film-with-cap-cut-and-seedance",
+      secondaryHref: "https://contra.com/community/oGtVoYif-creating-a-christmas-ai-film-with",
+      secondaryLabel: "Workflow Post",
+    },
+    {
+      id: "hollywood-chase",
+      title: "90-Second Hollywood Motorcycle Chase",
+      category: "Narrative & Action",
+      highlight: "Prompt Bible Architecture",
+      summary:
+        "100% AI-generated 90-second highway pursuit featuring two riders and five pursuers, directed with a structured prompt bible and strict spatial camera continuity rules.",
+      tools: ["Seedance 2.5", "Prompt Engineering", "CapCut"],
+      href: "https://contra.com/p/U3sbFEEL-i-made-a-90-sec-hollywood-style",
+    },
+    {
+      id: "aureveil-luxury",
+      title: "Aureveil: The Golden Awakening — Luxury Brand Ad",
+      category: "Commercial & Brand",
+      highlight: "ElevenLabs Flow + IG Reel",
+      summary:
+        "Luxury handbag and perfume commercial campaign created through an automated ElevenLabs Creative Flow template for repeatable high-end product launches.",
+      tools: ["ElevenLabs Flow", "AI Commercial", "Brand Storytelling"],
+      href: "https://contra.com/p/E2oUmXkl-this-is-how-i-used",
+      secondaryHref: "https://www.instagram.com/reel/DYj04oLoh0e/",
+      secondaryLabel: "Instagram Reel",
+    },
+    {
+      id: "ashfall-onetake",
+      title: "Ashfall — Continuous One-Take AI Short Film",
+      category: "Narrative & Action",
+      summary:
+        "Post-apocalyptic continuous one-take AI short following two survivors escaping a downtown horde into a wide cinematic city skyline finale.",
+      tools: ["Seedance 2.5", "One-Take Continuity", "CapCut"],
+      href: "https://contra.com/p/qlLPZRFB-my-one-take-ai-film-created",
+    },
+    {
+      id: "small-steps-kling",
+      title: "Small Steps, Big Results — Cinematic Motivational Story",
+      category: "Commercial & Brand",
+      summary:
+        "Collaborative AI cinematic narrative blending Google Flow scene generation, Kling AI camera motion, custom voiceover, and layered sound design.",
+      tools: ["Google Flow", "Kling AI", "Voiceover", "Sound Design"],
+      href: "https://contra.com/p/lePZEF7m-small-steps-big-results-i-created",
+    },
+    {
+      id: "bioluminescent-octopus",
+      title: "Storm Marina — Bioluminescent Creature Sequence",
+      category: "Narrative & Action",
+      summary:
+        "Continuous storm-lit marina pursuit stitched seamlessly from two 30-second AI generations using shared prompt locking and visual consistency.",
+      tools: ["Seedance 2.5", "CapCut Video Studio", "VFX Continuity"],
+      href: "https://contra.com/p/3bM23gZA-a-giant-bioluminescent-octopus-hunts",
+    },
+    {
+      id: "fluffy-zealot-cantina",
+      title: "The Lemon-Sky Delivery — Starring Fluffy Zealot",
+      category: "Character & Agent FX",
+      summary:
+        "End-to-end AI 3D character micro-series built on Cantina, designing original Cloud Courier character rigs and episodic pilot storytelling.",
+      tools: ["Cantina", "AI 3D Character", "Micro-Series"],
+      href: "https://contra.com/p/2bkQBBQE-meet-fluffy-zealot-starring-in",
+    },
+    {
+      id: "invideo-stepped-bar",
+      title: "Stepped 4-Bar Reveal & Staggered Splice FX",
+      category: "Character & Agent FX",
+      summary:
+        "Engineered custom 4-stepped bar reveals, staggered horizontal/vertical splices, RGB split, zoom punches, and landing SFX using Invideo AI Agent Two.",
+      tools: ["Invideo AI", "Agent Two", "Custom Transitions", "SFX"],
+      href: "https://contra.com/p/ccvr2BkA-i-decided-to-test-agent",
+    },
+    {
+      id: "do-not-watch-horror",
+      title: "DO NOT WATCH — VHS Psychological Horror Short",
+      category: "Narrative & Action",
+      summary:
+        "Found-footage paranormal horror short film combining eerie VHS AI visual generation with custom Renoise audio composition.",
+      tools: ["AI Video", "Renoise", "Horror Soundscape"],
+      href: "https://contra.com/p/lrkPU2LA-do-not-watch-a-woman-finds",
+    },
+  ] as AiVideoProjectItem[],
+  pipeline: [
+    {
+      phase: "Stage 1 · World & Character Bible",
+      tools: "Seedream 5.5, Recraft & Envato ImageGen",
+      subtitle: "Visual Consistency & Reference Sheets",
+      description:
+        "Locking character faces, wardrobes, props, and locations with structured prompt bibles before generating motion.",
+    },
+    {
+      phase: "Stage 2 · Scene & Motion Synthesis",
+      tools: "Seedance 2.5, Kling AI, Google Flow & Cantina",
+      subtitle: "Rapid 480p Drafts to Cinematic Shots",
+      description:
+        "Iterating camera movement, blocking, and continuous one-take transitions rapidly at 480p before upscaling approved takes.",
+    },
+    {
+      phase: "Stage 3 · AI Audio & Agent Effects",
+      tools: "ElevenLabs Flow, Invideo AI & Renoise",
+      subtitle: "Voiceover, Foley & Custom Visual Hooks",
+      description:
+        "Layering expressive AI voiceovers, commercial audio flows, agent-driven transition effects, and tactile sound design.",
+    },
+    {
+      phase: "Stage 4 · 4K Editorial Finish",
+      tools: "CapCut Video Studio, Premiere Pro & SVGator",
+      subtitle: "4K Upscale, Pacing & Multi-Format Export",
+      description:
+        "Final timeline assembly, retention-focused trimming, color grading, motion graphics, and 4K delivery for Reels, YouTube, and ads.",
+    },
+  ] as AiWorkflowStage[],
+  ctaTitle: "Need scroll-stopping AI video?",
+  ctaCopy:
+    "Available for narrative AI short films, luxury product commercials, high-retention AI reels, and end-to-end generative video workflows.",
 };

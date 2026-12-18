@@ -202,9 +202,9 @@ export function Web3PortfolioView() {
                       })}
                     </div>
 
-                    {/* Bottom-Right Direct Contact Line matching reference */}
+                    {/* Single Straight-Line Direct Contact Note */}
                     <div className="flex justify-start md:justify-end pt-1">
-                      <p className="text-[12px] text-[#B3CFE5] max-w-sm md:text-right leading-relaxed">
+                      <p className="text-[12px] text-[#B3CFE5] sm:whitespace-nowrap leading-relaxed">
                         Direct X / Telegram{" "}
                         <span className="text-[#F6FAFD] font-medium">
                           @ebukaarcryppted
@@ -373,11 +373,8 @@ export function Web3PortfolioView() {
                 <p className="text-[13px] font-semibold text-[var(--text-tertiary)] mb-2.5">
                   Ecosystems
                 </p>
-                <h2 className="font-heading text-[1.75rem] sm:text-[2.5rem] tracking-[-0.01em] leading-[1.12]">
-                  Organizations &amp;{" "}
-                  <span className="text-[var(--text-tertiary)]">
-                    communities.
-                  </span>
+                <h2 className="font-heading text-[1.75rem] sm:text-[2.5rem] tracking-[-0.01em] leading-[1.12] text-[var(--text-primary)]">
+                  Organizations &amp; communities.
                 </h2>
               </div>
 
@@ -531,11 +528,8 @@ export function Web3PortfolioView() {
               <p className="text-[13px] font-semibold text-[var(--text-tertiary)] mb-2.5">
                 Core Focus
               </p>
-              <h2 className="font-heading text-[1.75rem] sm:text-[2.6rem] tracking-[-0.01em] leading-[1.12]">
-                Growth built on{" "}
-                <span className="text-[var(--text-tertiary)]">
-                  trusted relationships.
-                </span>
+              <h2 className="font-heading text-[1.75rem] sm:text-[2.6rem] tracking-[-0.01em] leading-[1.12] text-[var(--text-primary)]">
+                Growth built on trusted relationships.
               </h2>
             </div>
 

@@ -17,7 +17,7 @@ import { BentoCard } from "@/components/MotionPrimitives";
 import { AvailabilityBadge } from "@/components/AvailabilityBadge";
 
 interface ContactSectionProps {
-  mode: "web2" | "web3";
+  mode: "web2" | "ai" | "web3";
   title: string;
   subtitle: string;
 }
@@ -54,7 +54,9 @@ export function ContactSection({ mode, title, subtitle }: ContactSectionProps) {
     e.preventDefault();
     const track =
       mode === "web2"
-        ? "Web2 — Full-Stack Video Editor"
+        ? "Video Editor — Full-Stack Video Post-Production"
+        : mode === "ai"
+        ? "AI Video Creator — Generative AI Film & Commercials"
         : "Web3 — Business Development & Partnerships";
     const subject = encodeURIComponent(
       `${engagement} Inquiry (${mode.toUpperCase()}) — ${name || "Portfolio"}`
@@ -255,6 +257,8 @@ export function ContactSection({ mode, title, subtitle }: ContactSectionProps) {
                     placeholder={
                       mode === "web2"
                         ? "Tell me about your video project, timeline, or role..."
+                        : mode === "ai"
+                        ? "Tell me about your AI film, brand commercial, or generative video brief..."
                         : "Tell me about your protocol, partnership goal, or role..."
                     }
                     aria-label="Message"
@@ -291,13 +295,19 @@ export function ContactSection({ mode, title, subtitle }: ContactSectionProps) {
               href="/"
               className="hover:text-[var(--text-primary)] transition-colors"
             >
-              Web2 · Video
+              Video Editor
             </Link>
             <Link
-              href="/web3"
+              href="/ai-video/"
               className="hover:text-[var(--text-primary)] transition-colors"
             >
-              Web3 · Partnerships
+              AI Video Creator
+            </Link>
+            <Link
+              href="/web3/"
+              className="hover:text-[var(--text-primary)] transition-colors"
+            >
+              Web3
             </Link>
             <a
               href="https://x.com/ebukaarcryppted"
