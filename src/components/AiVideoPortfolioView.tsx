@@ -172,25 +172,22 @@ export function AiVideoPortfolioView() {
                       {aiVideoData.shortBio}
                     </p>
 
-                    {/* Solid #F6FAFD Multi-Column Bar with Image-1 Capsule CTA */}
-                    <div className="rounded-[22px] bg-[#F6FAFD] text-[#0A1931] border border-[#B3CFE5] p-3 sm:pl-5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-                      <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-5 px-1 sm:px-0 min-w-0 flex-1">
-                        <div className="min-w-0 flex-1">
-                          <div className="text-[11px] text-[#4A7FA7]">
-                            Engines
-                          </div>
-                          <div className="text-[12px] sm:text-[12.5px] font-heading text-[#0A1931] leading-snug inline-flex items-center gap-1 flex-wrap">
-                            <span>
-                              Seedance, Kling, Omni, Happywan, Runway, Midjourney, etc.
-                            </span>
-                            <ChevronDown className="w-3.5 h-3.5 text-[#4A7FA7] shrink-0" />
-                          </div>
+                    {/* Solid #F6FAFD Multi-Row Bar with Full-Width Engines & Image-1 Capsule CTA */}
+                    <div className="rounded-[22px] bg-[#F6FAFD] text-[#0A1931] border border-[#B3CFE5] p-3.5 sm:p-4 space-y-3">
+                      <div className="px-0.5">
+                        <div className="text-[11px] text-[#4A7FA7]">
+                          Engines
                         </div>
-                        <span
-                          className="hidden sm:inline-block h-7 w-[1px] bg-[#B3CFE5] shrink-0"
-                          aria-hidden="true"
-                        />
-                        <div className="shrink-0">
+                        <div className="text-[12px] sm:text-[13px] font-heading text-[#0A1931] leading-snug mt-0.5">
+                          <span>
+                            Seedance, Kling, Omni, Happywan, Runway, Midjourney, etc.
+                          </span>
+                          <ChevronDown className="inline-block w-3.5 h-3.5 text-[#4A7FA7] ml-1 align-middle" />
+                        </div>
+                      </div>
+
+                      <div className="pt-2.5 border-t border-[#B3CFE5] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+                        <div className="px-0.5">
                           <div className="text-[11px] text-[#4A7FA7]">
                             Delivery
                           </div>
@@ -199,16 +196,16 @@ export function AiVideoPortfolioView() {
                             <ChevronDown className="w-3.5 h-3.5 text-[#4A7FA7]" />
                           </div>
                         </div>
-                      </div>
 
-                      <div className="capsule-track justify-between sm:justify-start shrink-0">
-                        <a
-                          href="#contact"
-                          className="capsule-pill-active w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 text-[13px] whitespace-nowrap"
-                        >
-                          <Mail className="w-3.5 h-3.5 shrink-0" />
-                          <span>Get in touch</span>
-                        </a>
+                        <div className="capsule-track justify-between sm:justify-start shrink-0">
+                          <a
+                            href="#contact"
+                            className="capsule-pill-active w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 text-[13px] whitespace-nowrap"
+                          >
+                            <Mail className="w-3.5 h-3.5 shrink-0" />
+                            <span>Get in touch</span>
+                          </a>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -233,7 +230,7 @@ export function AiVideoPortfolioView() {
                         return (
                           <div
                             key={card.title}
-                            className={`${card.span} rounded-[18px] sm:rounded-[20px] p-3.5 sm:p-4 flex flex-col justify-between min-h-[114px] sm:min-h-[136px] border ${
+                            className={`${card.span} rounded-[18px] sm:rounded-[20px] p-3 sm:p-4 flex flex-col justify-between min-h-[118px] sm:min-h-[136px] min-w-0 border ${
                               isIce
                                 ? "bg-[#B3CFE5] border-[#4A7FA7] text-[#0A1931]"
                                 : isSteel
@@ -243,7 +240,7 @@ export function AiVideoPortfolioView() {
                                 : "bg-[#1A3D63] border-[#4A7FA7] text-[#F6FAFD]"
                             }`}
                           >
-                            <div className="flex items-center gap-2 mb-1.5 sm:mb-2">
+                            <div className="flex flex-col items-start sm:flex-row sm:items-center gap-1.5 sm:gap-2.5 mb-1.5 sm:mb-2 min-w-0">
                               <span
                                 className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full inline-flex items-center justify-center shrink-0 ${
                                   isIce
@@ -254,7 +251,7 @@ export function AiVideoPortfolioView() {
                                 <IconComponent className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                               </span>
                               <h3
-                                className={`font-heading text-[13.5px] sm:text-[15.5px] leading-tight ${
+                                className={`font-heading text-[13px] sm:text-[15.5px] leading-tight min-w-0 break-words ${
                                   isIce ? "text-[#0A1931]" : "text-[#F6FAFD]"
                                 }`}
                               >

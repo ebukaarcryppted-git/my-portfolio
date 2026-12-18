@@ -202,7 +202,7 @@ export function Web3PortfolioView() {
                         return (
                           <div
                             key={card.title}
-                            className={`${card.span} rounded-[18px] sm:rounded-[20px] p-3.5 sm:p-4 flex flex-col justify-between min-h-[114px] sm:min-h-[136px] border ${
+                            className={`${card.span} rounded-[18px] sm:rounded-[20px] p-3 sm:p-4 flex flex-col justify-between min-h-[118px] sm:min-h-[136px] min-w-0 border ${
                               isIce
                                 ? "bg-[#B3CFE5] border-[#4A7FA7] text-[#0A1931]"
                                 : isSteel
@@ -212,7 +212,7 @@ export function Web3PortfolioView() {
                                 : "bg-[#1A3D63] border-[#4A7FA7] text-[#F6FAFD]"
                             }`}
                           >
-                            <div className="flex items-center gap-2 mb-1.5 sm:mb-2">
+                            <div className="flex flex-col items-start sm:flex-row sm:items-center gap-1.5 sm:gap-2.5 mb-1.5 sm:mb-2 min-w-0">
                               <span
                                 className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full inline-flex items-center justify-center shrink-0 ${
                                   isIce
@@ -223,7 +223,7 @@ export function Web3PortfolioView() {
                                 <IconComponent className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                               </span>
                               <h3
-                                className={`font-heading text-[13.5px] sm:text-[15.5px] leading-tight ${
+                                className={`font-heading text-[13px] sm:text-[15.5px] leading-tight min-w-0 break-words ${
                                   isIce ? "text-[#0A1931]" : "text-[#F6FAFD]"
                                 }`}
                               >
