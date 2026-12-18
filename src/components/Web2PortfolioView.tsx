@@ -24,15 +24,8 @@ const HERO_SERVICE_CARDS = [
     title: "Commercials",
     list: "Brand spots, paid social ads, promo campaigns",
     icon: Film,
-    span: "sm:col-span-3",
+    span: "sm:col-span-2",
     tone: "prussian" as const,
-  },
-  {
-    title: "Narrative",
-    list: "Story-driven arcs, emotional pacing, visual continuity",
-    icon: BookOpen,
-    span: "sm:col-span-3",
-    tone: "steel" as const,
   },
   {
     title: "Short & Long-Form",
@@ -49,10 +42,17 @@ const HERO_SERVICE_CARDS = [
     tone: "prussian-featured" as const,
   },
   {
+    title: "Narrative",
+    list: "Story-driven arcs, emotional pacing, visual continuity",
+    icon: BookOpen,
+    span: "sm:col-span-3",
+    tone: "steel" as const,
+  },
+  {
     title: "Sound & Color",
     list: "Dynamic sound design, grading, ElevenLabs AI",
     icon: Sliders,
-    span: "sm:col-span-2",
+    span: "sm:col-span-3",
     tone: "prussian" as const,
   },
 ];

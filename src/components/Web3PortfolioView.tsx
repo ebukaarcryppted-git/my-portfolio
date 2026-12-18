@@ -4,12 +4,14 @@ import React, { useState } from "react";
 import {
   ArrowDownToLine,
   ArrowUpRight,
+  Blocks,
   ChevronDown,
   Globe,
   Handshake,
   Layers,
   Mail,
   Network,
+  ShieldCheck,
   Users,
 } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
@@ -33,19 +35,36 @@ const WEB3_HERO_CARDS = [
     title: "Business Dev",
     list: "Deal flow, GTM strategy, ecosystem outreach",
     icon: Network,
-    featured: false,
+    span: "sm:col-span-2",
+    tone: "prussian" as const,
   },
   {
     title: "Collaborations",
     list: "Alpha activations, launch campaigns, NFTs",
     icon: Handshake,
-    featured: true,
+    span: "sm:col-span-2",
+    tone: "ice" as const,
   },
   {
     title: "Partnerships",
-    list: "Long-term partner alignment & community growth",
+    list: "Partner alignment & co-marketing execution",
+    icon: ShieldCheck,
+    span: "sm:col-span-2",
+    tone: "prussian-featured" as const,
+  },
+  {
+    title: "Multi-Chain Scope",
+    list: "BTC, ETH, Robinhood, startup Web3 projects & other chains",
+    icon: Blocks,
+    span: "sm:col-span-3",
+    tone: "steel" as const,
+  },
+  {
+    title: "Community Ops",
+    list: "Moderation structure, holder trust & active growth",
     icon: Users,
-    featured: false,
+    span: "sm:col-span-3",
+    tone: "prussian" as const,
   },
 ];
 
@@ -173,28 +192,53 @@ export function Web3PortfolioView() {
                       </div>
                     </div>
 
-                    {/* 3 Horizontal Stationary Service Cards */}
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 relative z-10">
+                    {/* 5-Card Bento Mosaic (3 Top + 2 Wide Bottom) */}
+                    <div className="grid grid-cols-1 sm:grid-cols-6 gap-3 relative z-10">
                       {WEB3_HERO_CARDS.map((card) => {
                         const IconComponent = card.icon;
+                        const isIce = card.tone === "ice";
+                        const isSteel = card.tone === "steel";
+                        const isFeatured = card.tone === "prussian-featured";
                         return (
                           <div
                             key={card.title}
-                            className={`rounded-[20px] p-5 flex flex-col justify-between min-h-[168px] border ${
-                              card.featured
-                                ? "bg-[#1A3D63] border-[#B3CFE5]"
-                                : "bg-[#1A3D63] border-[#4A7FA7]"
+                            className={`${card.span} rounded-[20px] p-4 flex flex-col justify-between min-h-[136px] border ${
+                              isIce
+                                ? "bg-[#B3CFE5] border-[#4A7FA7] text-[#0A1931]"
+                                : isSteel
+                                ? "bg-[#4A7FA7] border-[#B3CFE5] text-[#F6FAFD]"
+                                : isFeatured
+                                ? "bg-[#1A3D63] border-[#B3CFE5] text-[#F6FAFD]"
+                                : "bg-[#1A3D63] border-[#4A7FA7] text-[#F6FAFD]"
                             }`}
                           >
-                            <div>
-                              <span className="w-9 h-9 rounded-full bg-[#B3CFE5] text-[#0A1931] inline-flex items-center justify-center mb-4">
+                            <div className="flex items-center gap-2.5 mb-2">
+                              <span
+                                className={`w-8 h-8 rounded-full inline-flex items-center justify-center shrink-0 ${
+                                  isIce
+                                    ? "bg-[#0A1931] text-[#F6FAFD]"
+                                    : "bg-[#B3CFE5] text-[#0A1931]"
+                                }`}
+                              >
                                 <IconComponent className="w-4 h-4" />
                               </span>
-                              <h3 className="font-heading text-[17px] text-[#F6FAFD]">
+                              <h3
+                                className={`font-heading text-[15.5px] leading-tight ${
+                                  isIce ? "text-[#0A1931]" : "text-[#F6FAFD]"
+                                }`}
+                              >
                                 {card.title}
                               </h3>
                             </div>
-                            <p className="text-[12.5px] text-[#B3CFE5] leading-relaxed mt-2">
+                            <p
+                              className={`text-[12px] leading-relaxed ${
+                                isIce
+                                  ? "text-[#1A3D63]"
+                                  : isSteel
+                                  ? "text-[#F6FAFD]"
+                                  : "text-[#B3CFE5]"
+                              }`}
+                            >
                               {card.list}
                             </p>
                           </div>

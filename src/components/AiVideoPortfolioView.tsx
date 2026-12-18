@@ -30,18 +30,11 @@ type AiFilterOption = (typeof AI_FILTER_OPTIONS)[number];
 
 const AI_HERO_BENTO_CARDS = [
   {
-    title: "Narrative AI Films",
-    list: "Character reference bibles, 4K story arcs, genre shorts",
-    icon: Film,
-    span: "sm:col-span-3",
-    tone: "prussian" as const,
-  },
-  {
     title: "AI Commercials",
     list: "Luxury brand ad flows, product launches, social reels",
     icon: Sparkles,
-    span: "sm:col-span-3",
-    tone: "steel" as const,
+    span: "sm:col-span-2",
+    tone: "prussian" as const,
   },
   {
     title: "One-Take Action",
@@ -58,10 +51,17 @@ const AI_HERO_BENTO_CARDS = [
     tone: "prussian-featured" as const,
   },
   {
+    title: "Narrative AI Films",
+    list: "Character reference bibles, 4K story arcs, genre shorts",
+    icon: Film,
+    span: "sm:col-span-3",
+    tone: "steel" as const,
+  },
+  {
     title: "Voice & Agent FX",
     list: "ElevenLabs Flow, Invideo Agent Two & SFX",
     icon: Wand2,
-    span: "sm:col-span-2",
+    span: "sm:col-span-3",
     tone: "prussian" as const,
   },
 ];
