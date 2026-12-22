@@ -52,7 +52,7 @@ export interface SocialLinkItem {
   handle: string;
   href?: string;
   copyValue?: string;
-  priority: "web2" | "ai" | "web3" | "both";
+  priority: "web2" | "ai" | "evaluator" | "web3" | "both";
 }
 
 export interface AiVideoProjectItem {
@@ -74,6 +74,19 @@ export interface AiWorkflowStage {
   description: string;
 }
 
+export interface AiEvalExperienceItem {
+  id: string;
+  period: string;
+  role: string;
+  company: string;
+  badge?: string;
+  current?: boolean;
+  href?: string;
+  hrefLabel?: string;
+  summary: string;
+  highlights: string[];
+}
+
 export const profileData = {
   displayName: "ebukaar",
   fullName: "Ebuka Chinemerem",
@@ -82,7 +95,9 @@ export const profileData = {
   regionLabel: "Remote / Worldwide",
   availability: "Open to full-time roles and freelance projects",
   resumeUrl: "/Ebuka-Chinemerem-Resume.pdf",
+  aiEvaluatorResumeUrl: "/Ebuka-Chinemerem-AI-Evaluator-CV.pdf",
   web2Title: "Full-Stack Video Editor",
+  aiEvaluatorTitle: "AI Training & Evaluator · AI Agent & Product Tester",
   web3Title: "Business Development, Collaboration and Partnership Manager",
 };
 
@@ -604,4 +619,224 @@ export const aiVideoData = {
   ctaTitle: "Need scroll-stopping AI video?",
   ctaCopy:
     "Available for narrative AI short films, luxury product commercials, high-retention AI reels, and end-to-end generative video workflows.",
+};
+
+export const aiEvaluatorData = {
+  roleTitle: "AI Training & Evaluator",
+  cvSubtitle: "AI Agent & Product Tester",
+  heroSubtitle:
+    "Training AI systems, evaluating LLM and multimodal outputs for Contra Network, and red-teaming autonomous agents.",
+  shortBio:
+    "I train AI models, evaluate real-world AI outputs for Contra Network, and test AI agents and products for reliability, safety, and production performance. My work covers human-in-the-loop output scoring, prompt evaluation, edge-case discovery, multi-agent tool-use workflows, RAG red-teaming, and regression testing across LLMs — turning vague agent behavior into clear, measurable failure modes and fixes.",
+  contraProfileUrl: "https://contra.com/ebukaarcryppted/work",
+  instagramUrl: "https://www.instagram.com/blu3aquafina/",
+  stats: [
+    {
+      value: "-40%",
+      label: "Agent error reduction",
+      detail:
+        "Identified and documented reproducible failure modes at Nova Labs that reduced agent error rate by 40%",
+    },
+    {
+      value: "Contra",
+      label: "Network AI Evaluator",
+      detail:
+        "Training AI systems and evaluating LLM, agent, and multimodal outputs against strict quality rubrics",
+    },
+    {
+      value: "3",
+      label: "AI Eval & QA roles",
+      detail:
+        "Contra Network, Nova Labs (AI Agent Tester), and BrightPath AI (QA Engineer, AI Systems)",
+    },
+    {
+      value: "8+",
+      label: "Core eval disciplines",
+      detail:
+        "Prompt eval, RLHF scoring, tool-use harnesses, red teaming, RAG audits, and regression checks",
+    },
+  ],
+  capabilities: [
+    {
+      id: "contra-ai-training",
+      title: "AI Training & Output Evaluation",
+      summary:
+        "Evaluating generative and agentic AI outputs on Contra Network using structured rubrics for instruction fidelity, factual accuracy, reasoning quality, and safety alignment.",
+      deliverables: [
+        "Contra Network QA",
+        "RLHF & Preference Ranking",
+        "Rubric Scoring",
+      ],
+    },
+    {
+      id: "agent-test-suites",
+      title: "Autonomous Agent Test Suites",
+      summary:
+        "Designing structured test cases and scenario suites for autonomous AI agents covering tool calling, context memory retention, and multi-step task execution.",
+      deliverables: ["Tool-Use Suites", "Memory Retention", "Multi-Step Tasks"],
+    },
+    {
+      id: "red-teaming-rag",
+      title: "Red Teaming & RAG Pipeline Audits",
+      summary:
+        "Executing adversarial red-team evaluations on conversational agents and RAG pipelines to uncover hallucinations, retrieval grounding gaps, and safety edge cases.",
+      deliverables: ["Red Teaming", "RAG Grounding", "Safety & Policy QA"],
+    },
+    {
+      id: "failure-mode-analysis",
+      title: "Failure Mode Analysis",
+      summary:
+        "Translating ambiguous model failures into categorized, reproducible failure modes and actionable engineering reports — cutting production agent error rates by 40%.",
+      deliverables: [
+        "Failure Taxonomies",
+        "40% Error Reduction",
+        "Root-Cause Reports",
+      ],
+    },
+    {
+      id: "evaluation-harnesses",
+      title: "Evaluation Metrics & Harnesses",
+      summary:
+        "Building repeatable evaluation harnesses that measure accuracy, hallucination rate, tool-selection precision, and end-to-end task completion across LLMs.",
+      deliverables: [
+        "Eval Harnesses",
+        "Hallucination Rate",
+        "Task Completion Metrics",
+      ],
+    },
+    {
+      id: "prompt-debugging-benchmarking",
+      title: "Prompt Debugging & Benchmarking",
+      summary:
+        "Collaborating directly with AI engineers to debug system prompts, refine tool schemas, benchmark model releases, and automate regression checks.",
+      deliverables: [
+        "Prompt & Workflow Fixes",
+        "Regression Checks",
+        "Agent Benchmarking",
+      ],
+    },
+  ] as SpecialtyItem[],
+  expertise: [
+    {
+      name: "Prompt Engineering & Debugging",
+      level: 96,
+      category: "System Prompts & Workflow Alignment",
+    },
+    {
+      name: "AI Training & Output Evaluation",
+      level: 96,
+      category: "Contra Network · Rubric & RLHF QA",
+    },
+    {
+      name: "Agent Evaluation & Benchmarking",
+      level: 95,
+      category: "Tool Use, Memory & Multi-Step Harnesses",
+    },
+    {
+      name: "Red Teaming & Safety Testing",
+      level: 94,
+      category: "Conversational Agents & RAG Pipelines",
+    },
+    {
+      name: "Failure Mode Analysis",
+      level: 94,
+      category: "Root-Cause Taxonomy & Error Reduction",
+    },
+    {
+      name: "Test Case Design & Edge Cases",
+      level: 93,
+      category: "Adversarial & Multi-Agent Scenarios",
+    },
+    {
+      name: "Evaluation Metrics & Harnesses",
+      level: 92,
+      category: "Accuracy, Hallucination & Completion",
+    },
+    {
+      name: "Automation & Regression Testing",
+      level: 92,
+      category: "LLM Model-Update Checks",
+    },
+  ] as SoftwareSkill[],
+  methodology: [
+    {
+      phase: "Phase 1 · Test Case Design",
+      tools: "Prompts, Tool Schemas & Edge Cases",
+      subtitle: "Multi-Step Agent & RAG Scenario Suites",
+      description:
+        "Designing targeted test suites covering autonomous tool calls, memory persistence, retrieval grounding, and adversarial red-team prompts.",
+    },
+    {
+      phase: "Phase 2 · AI Training & Output Scoring",
+      tools: "Contra Network Human-in-the-Loop QA",
+      subtitle: "Rubric Evaluation & Preference Ranking",
+      description:
+        "Scoring LLM and multimodal outputs for accuracy, hallucination rate, reasoning coherence, and instruction adherence.",
+    },
+    {
+      phase: "Phase 3 · Failure Mode Taxonomy",
+      tools: "Prompt & Workflow Debugging",
+      subtitle: "Measurable Root Causes & Prompt Fixes",
+      description:
+        "Documenting repeatable failure patterns and partnering with engineers on prompt refinements and tool-calling fixes.",
+    },
+    {
+      phase: "Phase 4 · Regression & Benchmarking",
+      tools: "Automated Harnesses Across Model Updates",
+      subtitle: "Continuous Quality & Drift Protection",
+      description:
+        "Running automated regression checks and cross-model benchmarks before shipping prompt, RAG, or foundation-model updates.",
+    },
+  ] as AiWorkflowStage[],
+  experience: [
+    {
+      id: "contra-network-evaluator",
+      period: "2025 – Present",
+      role: "AI Trainer & Output Evaluator",
+      company: "Contra Network",
+      badge: "Contra Network",
+      current: true,
+      href: "https://contra.com/ebukaarcryppted/work",
+      hrefLabel: "View Contra Profile",
+      summary:
+        "Training AI systems and evaluating generative, conversational, and agentic AI outputs across real-world workflows for Contra Network.",
+      highlights: [
+        "Evaluating AI outputs against structured quality rubrics covering factual accuracy, instruction fidelity, safety, and domain rigor.",
+        "Curating human-in-the-loop training examples, pairwise output rankings, and gold-standard prompt-response benchmarks.",
+        "Auditing multimodal, creative, and multi-step LLM responses to flag hallucinations, brittle reasoning, and formatting drift.",
+        "Delivering clear, actionable evaluation annotations that improve downstream model reliability.",
+      ],
+    },
+    {
+      id: "nova-labs-agent-tester",
+      period: "2025 – 2026",
+      role: "AI Agent Tester",
+      company: "Nova Labs",
+      badge: "40% Error Reduction",
+      summary:
+        "Tested autonomous AI agents and products for real-world reliability, tool-use accuracy, and multi-step task completion.",
+      highlights: [
+        "Designed test suites for autonomous agents across tool use, memory retention, and multi-step tasks.",
+        "Built evaluation harnesses measuring accuracy, hallucination rate, and end-to-end task completion.",
+        "Identified and documented failure modes that reduced agent error rate by 40%.",
+      ],
+    },
+    {
+      id: "brightpath-ai-qa",
+      period: "2025 – 2026",
+      role: "QA Engineer (AI Systems)",
+      company: "BrightPath AI",
+      badge: "Red Team & RAG QA",
+      summary:
+        "Executed red-team testing, RAG pipeline audits, and automated regression checks across conversational AI products.",
+      highlights: [
+        "Ran red-team tests on conversational agents and retrieval-augmented generation (RAG) pipelines.",
+        "Created automated regression checks to catch behavioral regressions across model updates.",
+        "Collaborated with engineers on system prompt and tool-calling reliability improvements.",
+      ],
+    },
+  ] as AiEvalExperienceItem[],
+  ctaTitle: "Need rigorous AI training & agent evaluation?",
+  ctaCopy:
+    "Available for AI training, human-in-the-loop output evaluation, autonomous agent QA, red-teaming, and LLM regression testing.",
 };

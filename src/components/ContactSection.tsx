@@ -17,7 +17,7 @@ import { BentoCard } from "@/components/MotionPrimitives";
 import { AvailabilityBadge } from "@/components/AvailabilityBadge";
 
 interface ContactSectionProps {
-  mode: "web2" | "ai" | "web3";
+  mode: "web2" | "ai" | "evaluator" | "web3";
   title: string;
   subtitle: string;
 }
@@ -31,8 +31,19 @@ export function ContactSection({ mode, title, subtitle }: ContactSectionProps) {
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
 
+  const activeResumeUrl =
+    mode === "evaluator"
+      ? profileData.aiEvaluatorResumeUrl
+      : profileData.resumeUrl;
+
+  const activeResumeFilename =
+    mode === "evaluator"
+      ? "Ebuka-Chinemerem-AI-Evaluator-CV.pdf"
+      : "Ebuka-Chinemerem-Resume.pdf";
+
   const orderedSocials = [...socialLinks].sort((a, b) => {
     const score = (item: (typeof socialLinks)[number]) => {
+      if (mode === "evaluator" && item.id === "contra") return -1;
       if (item.priority === mode) return 0;
       if (item.priority === "both") return 1;
       return 2;
@@ -57,6 +68,8 @@ export function ContactSection({ mode, title, subtitle }: ContactSectionProps) {
         ? "Video Editor — Full-Stack Video Post-Production"
         : mode === "ai"
         ? "AI Video Creator — Generative AI Film & Commercials"
+        : mode === "evaluator"
+        ? "AI Training & Evaluator — Contra Network & AI Agent QA"
         : "Web3 — Business Development & Partnerships";
     const subject = encodeURIComponent(
       `${engagement} Inquiry (${mode.toUpperCase()}) — ${name || "Portfolio"}`
@@ -118,10 +131,18 @@ export function ContactSection({ mode, title, subtitle }: ContactSectionProps) {
                   </button>
 
                   <a
-                    href={profileData.resumeUrl}
-                    download="Ebuka-Chinemerem-Resume.pdf"
-                    title="Download Resume (PDF)"
-                    aria-label="Download Resume (PDF)"
+                    href={activeResumeUrl}
+                    download={activeResumeFilename}
+                    title={
+                      mode === "evaluator"
+                        ? "Download AI Evaluator CV (PDF)"
+                        : "Download Resume (PDF)"
+                    }
+                    aria-label={
+                      mode === "evaluator"
+                        ? "Download AI Evaluator CV (PDF)"
+                        : "Download Resume (PDF)"
+                    }
                     className="capsule-circle-slot w-10 h-10"
                   >
                     <ArrowDownToLine className="w-4 h-4" />
@@ -259,6 +280,8 @@ export function ContactSection({ mode, title, subtitle }: ContactSectionProps) {
                         ? "Tell me about your video project, timeline, or role..."
                         : mode === "ai"
                         ? "Tell me about your AI film, brand commercial, or generative video brief..."
+                        : mode === "evaluator"
+                        ? "Tell me about your AI training rubric, LLM or agent evaluation suite, or QA role..."
                         : "Tell me about your protocol, partnership goal, or role..."
                     }
                     aria-label="Message"
@@ -304,6 +327,12 @@ export function ContactSection({ mode, title, subtitle }: ContactSectionProps) {
               AI Video Creator
             </Link>
             <Link
+              href="/ai-evaluator/"
+              className="hover:text-[var(--text-primary)] transition-colors"
+            >
+              AI Training &amp; Evaluator
+            </Link>
+            <Link
               href="/web3/"
               className="hover:text-[var(--text-primary)] transition-colors"
             >
@@ -334,11 +363,11 @@ export function ContactSection({ mode, title, subtitle }: ContactSectionProps) {
               Contra
             </a>
             <a
-              href={profileData.resumeUrl}
-              download="Ebuka-Chinemerem-Resume.pdf"
+              href={activeResumeUrl}
+              download={activeResumeFilename}
               className="hover:text-[var(--text-primary)] transition-colors"
             >
-              Resume PDF
+              {mode === "evaluator" ? "AI Evaluator CV" : "Resume PDF"}
             </a>
           </div>
         </footer>

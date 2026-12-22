@@ -6,7 +6,7 @@ import { ArrowDownToLine, Menu, Moon, Sun, X } from "lucide-react";
 import { profileData } from "@/data/portfolio";
 import { useTheme } from "@/components/ThemeProvider";
 
-export type PortfolioPageId = "web2" | "ai" | "web3";
+export type PortfolioPageId = "web2" | "ai" | "evaluator" | "web3";
 
 interface NavbarProps {
   activePage: PortfolioPageId;
@@ -19,6 +19,7 @@ const PAGE_TABS: {
 }[] = [
   { id: "web2", label: "Video Editor", href: "/" },
   { id: "ai", label: "AI Video Creator", href: "/ai-video/" },
+  { id: "evaluator", label: "AI Training & Evaluator", href: "/ai-evaluator/" },
   { id: "web3", label: "Web3", href: "/web3/" },
 ];
 
@@ -40,6 +41,13 @@ export function Navbar({ activePage }: NavbarProps) {
           { label: "Pipeline", href: "#pipeline" },
           { label: "Contact", href: "#contact" },
         ]
+      : activePage === "evaluator"
+      ? [
+          { label: "Capabilities", href: "#capabilities" },
+          { label: "Methodology", href: "#methodology" },
+          { label: "Experience", href: "#experience" },
+          { label: "Contact", href: "#contact" },
+        ]
       : [
           { label: "Organizations", href: "#organizations" },
           { label: "Focus", href: "#focus" },
@@ -52,13 +60,25 @@ export function Navbar({ activePage }: NavbarProps) {
       ? "/"
       : activePage === "ai"
       ? "/ai-video/"
+      : activePage === "evaluator"
+      ? "/ai-evaluator/"
       : "/web3/";
+
+  const activeResumeUrl =
+    activePage === "evaluator"
+      ? profileData.aiEvaluatorResumeUrl
+      : profileData.resumeUrl;
+
+  const activeResumeFilename =
+    activePage === "evaluator"
+      ? "Ebuka-Chinemerem-AI-Evaluator-CV.pdf"
+      : "Ebuka-Chinemerem-Resume.pdf";
 
   return (
     <header className="sticky top-0 z-50 bg-[var(--page-bg)] border-b border-[var(--border-strong)]">
-      <div className="w-full max-w-[1560px] mx-auto px-3 sm:px-8 lg:px-12 py-2.5 md:py-0 md:h-16 flex flex-col md:flex-row md:items-center md:justify-between gap-2 md:gap-4">
-        {/* Top Row on Mobile / Left Cluster on Desktop: ebukaar + Icon-Free 3-Page Switcher */}
-        <div className="flex items-center justify-between md:justify-start gap-3 sm:gap-5">
+      <div className="w-full max-w-[1560px] mx-auto px-3 sm:px-8 lg:px-12 py-2.5 lg:py-0 lg:h-16 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2 lg:gap-4">
+        {/* Top Row on Mobile/Tablet / Left Cluster on Desktop: ebukaar + Icon-Free 4-Page Switcher */}
+        <div className="flex items-center justify-between lg:justify-start gap-3 sm:gap-5">
           <div className="flex items-center gap-3 sm:gap-4 min-w-0">
             <Link
               href={brandHref}
@@ -67,10 +87,10 @@ export function Navbar({ activePage }: NavbarProps) {
               {profileData.displayName}
             </Link>
 
-            {/* Desktop 3-Page Capsule Switcher (No Icons) */}
+            {/* Desktop 4-Page Capsule Switcher (No Icons) */}
             <nav
               aria-label="Switch portfolio page"
-              className="hidden md:inline-flex capsule-track shrink-0"
+              className="hidden lg:inline-flex capsule-track shrink-0"
             >
               {PAGE_TABS.map((tab) => {
                 const isActive = activePage === tab.id;
@@ -80,8 +100,8 @@ export function Navbar({ activePage }: NavbarProps) {
                     href={tab.href}
                     className={
                       isActive
-                        ? "capsule-pill-active inline-flex items-center justify-center px-4 py-1.5 text-[12.5px] whitespace-nowrap"
-                        : "capsule-circle-slot px-3.5 py-1.5 text-[12px] whitespace-nowrap"
+                        ? "capsule-pill-active inline-flex items-center justify-center px-3.5 py-1.5 text-[12px] whitespace-nowrap"
+                        : "capsule-circle-slot px-3 py-1.5 text-[12px] whitespace-nowrap"
                     }
                   >
                     <span>{tab.label}</span>
@@ -91,8 +111,8 @@ export function Navbar({ activePage }: NavbarProps) {
             </nav>
           </div>
 
-          {/* Mobile Capsule Controls on Right of Row 1 */}
-          <div className="flex md:hidden capsule-track !p-1 !gap-1 shrink-0">
+          {/* Mobile & Tablet Capsule Controls on Right of Row 1 */}
+          <div className="flex lg:hidden capsule-track !p-1 !gap-1 shrink-0">
             <button
               type="button"
               onClick={toggleTheme}
@@ -121,10 +141,10 @@ export function Navbar({ activePage }: NavbarProps) {
           </div>
         </div>
 
-        {/* Mobile 3-Page Capsule Switcher Row (No Icons — Fits 320px-430px Cleanly) */}
+        {/* Mobile (2x2 Bento Pill Grid) & Tablet (1x4 Bar) 4-Page Capsule Switcher (No Icons, Zero Horizontal Scroll) */}
         <nav
           aria-label="Switch portfolio page"
-          className="flex md:hidden capsule-track !p-1 !gap-1 w-full justify-between overflow-x-auto no-scrollbar"
+          className="capsule-track grid grid-cols-2 sm:flex lg:hidden rounded-[20px] sm:rounded-full p-1 gap-1 w-full"
         >
           {PAGE_TABS.map((tab) => {
             const isActive = activePage === tab.id;
@@ -134,8 +154,8 @@ export function Navbar({ activePage }: NavbarProps) {
                 href={tab.href}
                 className={
                   isActive
-                    ? "capsule-pill-active flex-1 inline-flex items-center justify-center px-3 py-1.5 text-[12px] whitespace-nowrap"
-                    : "capsule-circle-slot flex-1 px-3 py-1.5 text-[12px] whitespace-nowrap"
+                    ? "capsule-pill-active sm:flex-1 inline-flex items-center justify-center px-2.5 sm:px-3 py-1.5 min-h-[34px] text-[11.5px] sm:text-[12px] leading-tight text-center sm:whitespace-nowrap"
+                    : "capsule-circle-slot sm:flex-1 px-2.5 sm:px-3 py-1.5 min-h-[34px] text-[11.5px] sm:text-[12px] leading-tight text-center sm:whitespace-nowrap"
                 }
               >
                 <span>{tab.label}</span>
@@ -145,13 +165,13 @@ export function Navbar({ activePage }: NavbarProps) {
         </nav>
 
         {/* Desktop Right Side: Section Links + Action Capsule */}
-        <div className="hidden md:flex items-center gap-5 lg:gap-6 shrink-0">
-          <div className="hidden xl:flex items-center gap-5">
+        <div className="hidden lg:flex items-center gap-4 xl:gap-5 shrink-0">
+          <div className="hidden xl:flex items-center gap-4">
             {navLinks.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
-                className="text-[13px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors whitespace-nowrap"
+                className="text-[12.5px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors whitespace-nowrap"
               >
                 {item.label}
               </a>
@@ -160,12 +180,12 @@ export function Navbar({ activePage }: NavbarProps) {
 
           <div className="capsule-track">
             <a
-              href={profileData.resumeUrl}
-              download="Ebuka-Chinemerem-Resume.pdf"
-              className="capsule-pill-active inline-flex items-center gap-2 px-4 py-1.5 text-[12.5px] whitespace-nowrap"
+              href={activeResumeUrl}
+              download={activeResumeFilename}
+              className="capsule-pill-active inline-flex items-center gap-2 px-3.5 py-1.5 text-[12px] whitespace-nowrap"
             >
               <ArrowDownToLine className="w-3.5 h-3.5 shrink-0" />
-              <span>Resume</span>
+              <span>{activePage === "evaluator" ? "Eval CV" : "Resume"}</span>
             </a>
 
             <button
@@ -185,9 +205,9 @@ export function Navbar({ activePage }: NavbarProps) {
         </div>
       </div>
 
-      {/* Stationary Mobile Menu */}
+      {/* Stationary Mobile/Tablet Menu */}
       {mobileOpen && (
-        <div className="md:hidden border-t border-[var(--border-strong)] bg-[#0A1931] text-[#F6FAFD]">
+        <div className="lg:hidden border-t border-[var(--border-strong)] bg-[#0A1931] text-[#F6FAFD]">
           <div className="px-4 py-4 space-y-3">
             <div className="flex flex-col">
               {navLinks.map((item) => (
@@ -204,12 +224,16 @@ export function Navbar({ activePage }: NavbarProps) {
 
             <div className="capsule-track w-full justify-between">
               <a
-                href={profileData.resumeUrl}
-                download="Ebuka-Chinemerem-Resume.pdf"
+                href={activeResumeUrl}
+                download={activeResumeFilename}
                 className="capsule-pill-active inline-flex items-center justify-center gap-2 flex-1 py-2.5 text-[14px]"
               >
                 <ArrowDownToLine className="w-4 h-4" />
-                <span>Download Resume (PDF)</span>
+                <span>
+                  {activePage === "evaluator"
+                    ? "Download AI Evaluator CV (PDF)"
+                    : "Download Resume (PDF)"}
+                </span>
               </a>
             </div>
           </div>
