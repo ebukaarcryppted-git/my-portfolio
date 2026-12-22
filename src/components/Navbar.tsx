@@ -19,7 +19,7 @@ const PAGE_TABS: {
 }[] = [
   { id: "web2", label: "Video Editor", href: "/" },
   { id: "ai", label: "AI Video Creator", href: "/ai-video/" },
-  { id: "evaluator", label: "AI Training & Evaluator", href: "/ai-evaluator/" },
+  { id: "evaluator", label: "AI Trainer & Evaluator", href: "/ai-evaluator/" },
   { id: "web3", label: "Web3", href: "/web3/" },
 ];
 

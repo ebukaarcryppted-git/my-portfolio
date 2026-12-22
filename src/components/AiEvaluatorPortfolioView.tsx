@@ -11,7 +11,6 @@ import {
   GitCompare,
   Mail,
   ShieldAlert,
-  ShieldCheck,
 } from "lucide-react";
 import { aiEvaluatorData, profileData } from "@/data/portfolio";
 import { Navbar } from "@/components/Navbar";
@@ -70,26 +69,16 @@ const EVAL_HERO_DOMAINS = [
 
 export function AiEvaluatorPortfolioView() {
   const getMetricSpan = (idx: number) => {
-    if (idx === 0) return "col-span-1 lg:col-span-5";
-    if (idx === 1) return "col-span-2 sm:col-span-1 lg:col-span-7";
-    if (idx === 2) return "col-span-2 lg:col-span-7";
-    return "col-span-1 lg:col-span-5";
-  };
-
-  const getMetricMobileOrder = (idx: number) => {
-    if (idx === 0) return "order-1 lg:order-1";
-    if (idx === 3) return "order-2 lg:order-4";
-    if (idx === 1) return "order-3 lg:order-2";
-    return "order-4 lg:order-3";
+    if (idx === 0) return "col-span-2 lg:col-span-6";
+    return "col-span-1 lg:col-span-3";
   };
 
   const getMetricVariant = (
     idx: number
   ): "navy" | "prussian" | "steel" | "ice" => {
-    if (idx === 0) return "ice";
-    if (idx === 1) return "prussian";
-    if (idx === 2) return "navy";
-    return "steel";
+    if (idx === 0) return "navy";
+    if (idx === 1) return "ice";
+    return "prussian";
   };
 
   const getCapabilitySpan = (idx: number) => {
@@ -122,22 +111,13 @@ export function AiEvaluatorPortfolioView() {
               {/* Upper Deep Navy (#0A1931) Stage */}
               <div className="bg-[#0A1931] text-[#F6FAFD] rounded-t-[22px] sm:rounded-t-[26px] rounded-b-none lg:rounded-br-[26px] px-4 sm:px-9 lg:px-11 pt-5 sm:pt-8 pb-6 sm:pb-9">
                 {/* Top-Right Solid Availability Pill */}
-                <div className="flex justify-end mb-6 sm:mb-8">
+                <div className="flex justify-end mb-5 sm:mb-7">
                   <AvailabilityBadge showLocation onDark />
                 </div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
                   {/* Left 5 Columns */}
-                  <div className="lg:col-span-5 space-y-5">
-                    <div className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-[14px] bg-[#1A3D63] border border-[#4A7FA7]">
-                      <span className="w-6 h-6 rounded-full bg-[#B3CFE5] text-[#0A1931] inline-flex items-center justify-center shrink-0">
-                        <ShieldCheck className="w-3.5 h-3.5" />
-                      </span>
-                      <span className="font-heading text-[12.5px] text-[#F6FAFD] tracking-wide">
-                        Contra Network · {aiEvaluatorData.cvSubtitle}
-                      </span>
-                    </div>
-
+                  <div className="lg:col-span-5 space-y-4 sm:space-y-5">
                     <h1>
                       <span className="block font-display text-[clamp(1.6rem,3.7vw,2.95rem)] tracking-[0.01em] leading-[1.08] text-[#F6FAFD]">
                         {aiEvaluatorData.roleTitle}.
@@ -151,9 +131,9 @@ export function AiEvaluatorPortfolioView() {
                       {aiEvaluatorData.shortBio}
                     </p>
 
-                    {/* Solid #F6FAFD Multi-Row Bar with Full-Width Focus & Image-1 Capsule CTA */}
-                    <div className="rounded-[22px] bg-[#F6FAFD] text-[#0A1931] border border-[#B3CFE5] p-3.5 sm:p-4 space-y-3">
-                      <div className="px-0.5">
+                    {/* Solid #F6FAFD Bar with Focus Areas & Image-1 Capsule CTA */}
+                    <div className="rounded-[22px] bg-[#F6FAFD] text-[#0A1931] border border-[#B3CFE5] p-3.5 sm:p-4 flex flex-col sm:flex-row lg:flex-col 2xl:flex-row items-stretch sm:items-center lg:items-stretch 2xl:items-center justify-between gap-3">
+                      <div className="px-0.5 min-w-0 flex-1">
                         <div className="text-[11px] text-[#4A7FA7]">
                           Focus Areas
                         </div>
@@ -165,26 +145,14 @@ export function AiEvaluatorPortfolioView() {
                         </div>
                       </div>
 
-                      <div className="pt-2.5 border-t border-[#B3CFE5] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
-                        <div className="px-0.5">
-                          <div className="text-[11px] text-[#4A7FA7]">
-                            Active Network
-                          </div>
-                          <div className="text-[12px] sm:text-[12.5px] font-heading text-[#0A1931] inline-flex items-center gap-1">
-                            <span>Contra Network &amp; AI Labs</span>
-                            <ChevronDown className="w-3.5 h-3.5 text-[#4A7FA7]" />
-                          </div>
-                        </div>
-
-                        <div className="capsule-track justify-between sm:justify-start shrink-0">
-                          <a
-                            href="#contact"
-                            className="capsule-pill-active w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 text-[13px] whitespace-nowrap"
-                          >
-                            <Mail className="w-3.5 h-3.5 shrink-0" />
-                            <span>Get in touch</span>
-                          </a>
-                        </div>
+                      <div className="capsule-track justify-between sm:justify-start lg:self-start 2xl:self-auto shrink-0">
+                        <a
+                          href="#contact"
+                          className="capsule-pill-active w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 text-[13px] whitespace-nowrap"
+                        >
+                          <Mail className="w-3.5 h-3.5 shrink-0" />
+                          <span>Get in touch</span>
+                        </a>
                       </div>
                     </div>
                   </div>
@@ -359,18 +327,18 @@ export function AiEvaluatorPortfolioView() {
         {/* ================= STATIONARY ASYMMETRIC BENTO METRICS ================= */}
         <section className="py-10 sm:py-14">
           <div className="w-full max-w-[1560px] mx-auto px-4 sm:px-8 lg:px-12">
-            <div className="grid grid-cols-2 lg:grid-cols-12 gap-4 sm:gap-5">
+            <div className="grid grid-cols-2 lg:grid-cols-12 gap-3.5 sm:gap-5">
               {aiEvaluatorData.stats.map((metric, idx) => {
                 const variant = getMetricVariant(idx);
                 const isLightTile = variant === "ice";
                 return (
                   <div
                     key={metric.label}
-                    className={`${getMetricSpan(idx)} ${getMetricMobileOrder(idx)}`}
+                    className={getMetricSpan(idx)}
                   >
                     <BentoCard
                       variant={variant}
-                      className="p-4 sm:p-8 flex flex-col justify-between min-h-[144px] sm:min-h-[196px] h-full"
+                      className="p-4 sm:p-8 flex flex-col justify-between min-h-[136px] sm:min-h-[196px] h-full"
                     >
                       <div className="font-display text-[1.55rem] sm:text-[2.85rem] tracking-[0.01em] leading-none tabular-nums">
                         {metric.value}
@@ -422,7 +390,7 @@ export function AiEvaluatorPortfolioView() {
                   <div key={item.id} className={getCapabilitySpan(idx)}>
                     <BentoCard
                       variant={variant}
-                      className="p-6 sm:p-8 flex flex-col justify-between min-h-[215px] h-full"
+                      className="p-5 sm:p-8 flex flex-col justify-between min-h-[196px] sm:min-h-[215px] h-full"
                     >
                       <div>
                         <h3 className="font-heading text-[19px] sm:text-[21px] tracking-normal mb-2.5">
@@ -625,7 +593,7 @@ export function AiEvaluatorPortfolioView() {
               {aiEvaluatorData.experience.map((exp) => (
                 <BentoCard
                   key={exp.id}
-                  className="p-6 sm:p-9 grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6 items-start"
+                  className="p-5 sm:p-9 grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6 items-start"
                 >
                   <div className="md:col-span-4 space-y-2">
                     <div className="flex flex-wrap items-center gap-2">

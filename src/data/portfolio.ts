@@ -97,7 +97,7 @@ export const profileData = {
   resumeUrl: "/Ebuka-Chinemerem-Resume.pdf",
   aiEvaluatorResumeUrl: "/Ebuka-Chinemerem-AI-Evaluator-CV.pdf",
   web2Title: "Full-Stack Video Editor",
-  aiEvaluatorTitle: "AI Training & Evaluator · AI Agent & Product Tester",
+  aiEvaluatorTitle: "AI Trainer & Evaluator",
   web3Title: "Business Development, Collaboration and Partnership Manager",
 };
 
@@ -622,7 +622,7 @@ export const aiVideoData = {
 };
 
 export const aiEvaluatorData = {
-  roleTitle: "AI Training & Evaluator",
+  roleTitle: "AI Trainer & Evaluator",
   cvSubtitle: "AI Agent & Product Tester",
   heroSubtitle:
     "Training AI systems, evaluating LLM and multimodal outputs for Contra Network, and red-teaming autonomous agents.",
@@ -638,22 +638,16 @@ export const aiEvaluatorData = {
         "Identified and documented reproducible failure modes at Nova Labs that reduced agent error rate by 40%",
     },
     {
-      value: "Contra",
-      label: "Network AI Evaluator",
-      detail:
-        "Training AI systems and evaluating LLM, agent, and multimodal outputs against strict quality rubrics",
-    },
-    {
       value: "3",
       label: "AI Eval & QA roles",
       detail:
-        "Contra Network, Nova Labs (AI Agent Tester), and BrightPath AI (QA Engineer, AI Systems)",
+        "Contra Network, Nova Labs, and BrightPath AI",
     },
     {
       value: "8+",
       label: "Core eval disciplines",
       detail:
-        "Prompt eval, RLHF scoring, tool-use harnesses, red teaming, RAG audits, and regression checks",
+        "Prompt eval, RLHF, red teaming, RAG & regression QA",
     },
   ],
   capabilities: [
@@ -791,7 +785,7 @@ export const aiEvaluatorData = {
   experience: [
     {
       id: "contra-network-evaluator",
-      period: "2025 – Present",
+      period: "2026",
       role: "AI Trainer & Output Evaluator",
       company: "Contra Network",
       badge: "Contra Network",

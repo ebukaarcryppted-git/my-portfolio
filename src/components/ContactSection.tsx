@@ -69,7 +69,7 @@ export function ContactSection({ mode, title, subtitle }: ContactSectionProps) {
         : mode === "ai"
         ? "AI Video Creator — Generative AI Film & Commercials"
         : mode === "evaluator"
-        ? "AI Training & Evaluator — Contra Network & AI Agent QA"
+        ? "AI Trainer & Evaluator — Contra Network & AI Agent QA"
         : "Web3 — Business Development & Partnerships";
     const subject = encodeURIComponent(
       `${engagement} Inquiry (${mode.toUpperCase()}) — ${name || "Portfolio"}`
@@ -330,7 +330,7 @@ export function ContactSection({ mode, title, subtitle }: ContactSectionProps) {
               href="/ai-evaluator/"
               className="hover:text-[var(--text-primary)] transition-colors"
             >
-              AI Training &amp; Evaluator
+              AI Trainer &amp; Evaluator
             </Link>
             <Link
               href="/web3/"

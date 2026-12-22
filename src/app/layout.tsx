@@ -36,9 +36,9 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title:
-    "ebukaar — Video Editor, AI Video Creator, AI Training & Evaluator & Web3",
+    "ebukaar — Video Editor, AI Video Creator, AI Trainer & Evaluator & Web3",
   description:
-    "Portfolio of ebukaar (Ebuka Chinemerem): Full-Stack Video Editor, AI Video Creator, AI Training & Output Evaluator (Contra Network), and Web3 Business Development & Partnership Manager.",
+    "Portfolio of ebukaar (Ebuka Chinemerem): Full-Stack Video Editor, AI Video Creator, AI Trainer & Output Evaluator (Contra Network), and Web3 Business Development & Partnership Manager.",
 };
 
 export default function RootLayout({
